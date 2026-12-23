@@ -1,6 +1,6 @@
 # Investigación de Erdős 940
 
-**Estado actual.** Resultados parciales del #940 preparados para revisión externa. La pregunta de densidad y el complemento para r ≥ 5 siguen abiertos. [Resultados y límites de la tercera etapa](#resultados-de-la-tercera-etapa) · [Manuscrito de multiplicidades](output/pdf/energy.pdf) · [Cuatro notas](output/pdf/notes.pdf) · [Código y reproducción](README.md). El envío EGSKAC corresponde exclusivamente a la primera etapa.
+**Estado actual.** Resultados parciales del #940 publicados en GitHub y enviados para revisión externa. La pregunta de densidad y el complemento para r ≥ 5 siguen abiertos. [Resultados y límites de la tercera etapa](#resultados-de-la-tercera-etapa) · [Manuscrito de multiplicidades](output/pdf/energy.pdf) · [Cuatro notas](output/pdf/notes.pdf) · [Código y reproducción](README.md). El envío EGSKAC corresponde exclusivamente a la primera etapa.
 
 ## Preguntas y estado inicial · 23 de diciembre de 2026
 
@@ -144,3 +144,9 @@ Para r ≥ 5 se examinó también el levantamiento simultáneo de representacion
 ### Próximo paso si se reanuda el trabajo
 
 Contrastar el dictamen externo con el texto exacto presentado. El paso matemático pendiente para intentar refutar densidad cero en r=3 es demostrar que una proporción fija de las ternas de F cae en fibras de tamaño acotado a lo largo de una sucesión de escalas. Los dos modelos muestran que haría falta una propiedad adicional de los cubos genuinos para deducirlo de estas estimaciones. Para r ≥ 5 sigue pendiente una obstrucción a la cobertura que sobreviva al sumar las familias de coeficientes. No se afirma un bloqueo absoluto de otras estrategias.
+
+## Publicación y envío de las etapas segunda y tercera · 23 de diciembre de 2026
+
+El [repositorio público](https://github.com/mocca95/erdos-940-cube-full-gaps) contiene la [versión exacta enviada a revisión](https://github.com/mocca95/erdos-940-cube-full-gaps/tree/7b8ba941a3efdce6a2b5de612890a6815e0373ee). Se descargaron sin autenticación los dos PDF de esa versión y se cotejaron byte por byte con los originales locales.
+
+El [formulario de Erdős Problem a Day](https://erdosproblemaday.com/submit) confirmó la recepción de un nuevo envío sobre el #940 como resultado parcial, firmado por Tony Montero Canete. Se facilitaron la versión fija del repositorio y los enlaces directos al [manuscrito de multiplicidades](https://raw.githubusercontent.com/mocca95/erdos-940-cube-full-gaps/7b8ba941a3efdce6a2b5de612890a6815e0373ee/output/pdf/energy.pdf) y a las [cuatro notas](https://raw.githubusercontent.com/mocca95/erdos-940-cube-full-gaps/7b8ba941a3efdce6a2b5de612890a6815e0373ee/output/pdf/notes.pdf). El resumen distingue los resultados condicionales, la cota inferior incondicional del coste de eliminación, el cálculo algebraico que forma parte de la prueba, los experimentos, la intervención de IA y las preguntas abiertas. El envío está en cola con respuesta únicamente por correo y es independiente del envío previo sobre huecos. A fecha del envío no había dictamen externo.
