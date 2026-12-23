@@ -40,6 +40,12 @@ Se ejecutó [check.py](check.py) y se reprodujo [checks.txt](checks.txt) con mak
 
 Un agente de Codex (GPT-6) sin acceso al dictamen del primer agente revisó el texto, las hipótesis citadas y las estimaciones, e hizo sus propios recuentos locales. Se añadió una demostración de la región libre de ceros sobre el cuerpo de Eisenstein usando que el cuadrado del carácter no es principal, se precisó la interpretación de los intervalos y se explicitaron los parámetros de Maynard. El revisor volvió a leer el manuscrito y no encontró objeciones matemáticas pendientes. Se incorporó su sugerencia editorial de decir «al menos m» en el resumen. No hay revisión humana ni verificación formal de este trabajo.
 
+## Publicación y revisión externa
+
+El [repositorio público](https://github.com/mocca95/erdos-940-cube-full-gaps) se creó el 23 de diciembre de 2026. La [versión enviada](https://github.com/mocca95/erdos-940-cube-full-gaps/tree/8d6b0b047a5633bccc27ffc31b5d412063433c1e) incluye la prueba, la fuente, el código y los resultados. El PDF obtenido desde el repositorio público coincidió byte a byte con el local.
+
+El [formulario de Erdős Problem a Day](https://erdosproblemaday.com/submit) confirmó la recepción del envío **EGSKAC** para el #940, firmado por Tony Montero Canete en la categoría de resultado parcial. Se enviaron el enlace al repositorio, el enlace al PDF de esa versión, un resumen, las limitaciones y la declaración de uso de IA. Se autorizó la publicación en el sitio. El envío está en cola, sin veredicto. Si se publica, el sitio indicó [esta dirección](https://erdosproblemaday.com/submission/egskac).
+
 ## Siguiente paso
 
-Someter el resultado parcial a revisión externa. Para avanzar en la segunda pregunta, estudiar la distribución de las fibras enteras de x³+2y³+4z³ en cajas de lado B. Bastaría acotar por O(B³) el número de pares de ternas con el mismo valor. Multiplicar los valores por 8 convierte los coeficientes en 8, 16 y 32, todos 3-potentes. El problema concreto es controlar las diferencias primitivas de tamaño comparable a B, donde las cotas para cada cuádrica por separado pierden demasiado.
+Revisar el dictamen externo cuando llegue. Para avanzar en la segunda pregunta, estudiar la distribución de las fibras enteras de x³+2y³+4z³ en cajas de lado B. Bastaría acotar por O(B³) el número de pares de ternas con el mismo valor. Multiplicar los valores por 8 convierte los coeficientes en 8, 16 y 32, todos 3-potentes. El problema concreto es controlar las diferencias primitivas de tamaño comparable a B, donde las cotas para cada cuádrica por separado pierden demasiado.
