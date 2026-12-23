@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174C5C}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Tony Montero Canete},pdftitle={Large multiplicities of sums of three cube-full numbers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Large multiplicities for three cube-full summands}
+\fancyhead[R]{\small Tony Montero Canete}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\ord}{\operatorname{ord}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{\color{ink}\bfseries Large multiplicities of sums of three\\[2pt] cube-full numbers}
+\author{Tony Montero Canete}
+\date{23 December 2026 \quad $\cdot$ \quad Research draft for external review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $R(n)$ count ordered representations of $n$ by three positive cube-full integers. Assuming weak Bombieri--Lang over $\Q$, we prove $R(n)\ll n^{1/6}$ and show that the number of $n\le X$ with $R(n)\ge T$ has order $X^{1/3}/T$ for $X^\delta\le T\le cX^{1/6}$, with any fixed $0<\delta<1/6$. The lower bound is elementary. We give an explicit leading term with error $O(n^{1/7})$ and compute the exact limit superior of $R(n)/n^{1/6}$. For three positive perfect cubes we obtain the sharp upper bound $O(n^{1/12})$, matching Mahler, and a tail of order $X^{1/3}/T^3$ for $X^\delta\le T\le c^{\prime}X^{1/12}$ with $0<\delta<1/12$. We also obtain a critical moment estimate for arbitrary weights on the $r$-full integers. Our argument extends the polynomial translations of Davidson and Wooley to products of powers. We use pluricanonical forms with prescribed vanishing, then analyse exceptional curves and their rational parametrizations. The estimate for large multiplicities leaves the density question in Erd\H os problem 940 open.
+\end{abstract}
+
+\section{Results}
+
+Let $r\ge 2$ be fixed and write
+\[
+ \FF_r=\{b\in\N:p\mid b\Rightarrow p^r\mid b\text{ for every prime }p\},
+ \qquad \FF_r(X)=\FF_r\cap[1,X].
+\]
+Here $\N$ consists of positive integers, so $1\in\FF_r$. Set $e(t)=\exp(2\pi i t)$.
+We make the arithmetic input explicit throughout.
+
+\medskip\noindent
+\textbf{Hypothesis BL.} On any smooth projective geometrically integral variety of positive dimension over $\Q$ with big canonical bundle, the rational points are not Zariski dense.
+
+\medskip\noindent
+Theorem C of the recent manuscript \cite{OAI} implies BL by taking both fields to be $\Q$ and the boundary empty, as explained in \cite[Theorem 1.1]{DW}. We give the implication from BL separately. We have not independently verified the proof in \cite{OAI}.
+
+Let $R(n)$ count ordered triples $(b_1,b_2,b_3)\in\FF_3^3$ with sum $n$. Define
+\[
+ N(X,T)=\#\{1\le n\le X:R(n)\ge T\}.
+\]
+\begin{thm}\label{large}
+Assume BL. For every $n\ge1$ we have $R(n)\ll n^{1/6}$. There is an absolute $c>0$ such that, for every fixed $0<\delta<1/6$ and sufficiently large $X$,
+\begin{align}
+ N(X,T)&\ll_\delta X^{1/3}/T && (T\ge X^\delta), \label{up}\\
+ N(X,T)&\gg X^{1/3}/T && (X^\delta\le T\le cX^{1/6}). \label{low}
+\end{align}
+The lower bound holds without BL. Moreover, for every $\eps>0$ there is an integer $C_\eps\ge1$ such that $R(n)\ll_\eps n^\eps$ whenever $C_\eps n\notin\FF_3$.
+\end{thm}
+The lower bound comes from a polynomial identity of degree six. In Theorem \ref{exact} we show that this identity accounts for all but $O(n^{1/7})$ representations and determine the exact upper limit. Thus both the maximum order up to constants and the order of the distribution function on the stated range are sharp. Another consequence, for each fixed real $k\ge1$, is
+\begin{equation}\label{mom}
+ \sum_{n\le X} R(n)^k=X^{\max\{1,(k+1)/6\}+o(1)} .
+\end{equation}
+Indeed, use the trivial bound $X^{1+k\delta}$ below $X^\delta$ and sum \eqref{up} on dyadic intervals up to $O(X^{1/6})$, then let $\delta$ decrease to zero. The lower bounds follow from the $\gg X$ triples of cubes of sum at most $X$ and from \eqref{low} at $T=cX^{1/6}$.
+
+For $k>5$ the two sides of \eqref{mom} are comparable even without the $o(1)$ in the exponent, by choosing $\delta<(k-5)/(6k)$ and summing the geometric series. Also, for each fixed $0<\delta<1/6$,
+\begin{equation}\label{mass}
+ \sum_{\substack{n\le X\\ R(n)\ge X^\delta}}R(n)\asymp_\delta X^{1/3}\log X .
+\end{equation}
+This follows by summing $N(X,T)$ over integer thresholds from $\lceil X^\delta\rceil$ to the maximum, including the initial contribution $(\lceil X^\delta\rceil-1) N(X,\lceil X^\delta\rceil)$.
+
+\begin{thm}\label{main}
+Assume BL. For $X\ge2$, any $\eps>0$ and all complex $w_b$,
+\begin{equation}\label{restriction}
+ \int_0^1\left|\sum_{b\in\FF_r(X)}w_b e(\alpha b)\right|^{2r}\,d\alpha
+ \ll_{r,\eps} X^\eps\left(\sum_{b\in\FF_r(X)}|w_b|^2\right)^r .
+\end{equation}
+In particular, for every $A\subseteq\FF_r(X)$ the number of ordered solutions to
+$b_1+\cdots+b_r=b_{r+1}+\cdots+b_{2r}$ in $A^{2r}$ is at most
+$C_{r,\eps} X^\eps |A|^r$.
+\end{thm}
+
+For weights equal to one on $A$ the solutions with $b_{i+r}=b_i$ already give $|A|^r$. We will first prove a uniform estimate for a single equation.
+
+\begin{thm}\label{block}
+Assume BL. For every $r\ge2$ and $\eps>0$ there is a nonzero homogeneous polynomial $H$ over $\Q$ in $r$ variables such that for every $a_1,\ldots,a_r\in\Q^\times$, $n\in\Q$ and $X\ge2$,
+\begin{equation}\label{pointwise}
+ \#\{\bb\in\FF_r(X)^r:\textstyle\sum_i a_i b_i=n,\ H(a_1 b_1,\ldots,a_r b_r)\ne0\}
+ \ll_{r,\eps} X^\eps .
+\end{equation}
+\end{thm}
+
+For $r\ge3$, Erd\H os and Ivi\'c \cite{Bloom} ask whether $S_r=\bigcup_{j=1}^r j\FF_r$ misses infinitely many positive integers and whether $S_r$ has density zero. Here $jA$ is the sumset allowing repetition. Our estimates give
+\begin{equation}\label{sumset}
+ |rA|\gg_{r,\eps} X^{-\eps}|A|^r
+ \qquad(A\subseteq\FF_r(X))
+\end{equation}
+by Cauchy--Schwarz, using the $|A|^r$ ordered inputs. To compare sizes, every $b\in\FF_r$ has a unique factorization
+\begin{equation}\label{factor}
+ b=\prod_{j=0}^{r-1}z_j^{r+j}=d z_0^r,
+ \qquad d=\prod_{j=1}^{r-1}z_j^{r+j},
+\end{equation}
+with positive integer $z_j$ and the $z_j$ for $j>0$ squarefree and pairwise coprime. Reduce each nonzero prime exponent modulo $r$ and remove $r+j$ if its residue $j$ is nonzero. The set $\mathcal D$ of possible $d$ satisfies
+\begin{equation}\label{tail}
+ \sum_{d\in\mathcal D}d^{-1/r+\eta}
+ =\prod_p\left(1+\sum_{j=1}^{r-1}p^{-(r+j)(1/r-\eta)}\right)<\infty
+ \quad\left(0<\eta<\frac1{r(r+1)}\right).
+\end{equation}
+Thus $|\FF_r(X)|\asymp_r X^{1/r}$, the lower bound following from perfect powers. In particular the left side of \eqref{restriction} with unit weights is $O_{r,\eps}(X^{1+\eps})$. Taking $A=\FF_r(X/r)$ gives $|S_r\cap[1,X]|\gg_{r,\eps} X^{1-\eps}$ for $X\ge2r$. That particular lower bound already follows from the perfect powers in \cite{DW}. The distinction in \eqref{restriction} is simultaneous control of all the coefficients $d$, even for weights concentrated on sparse subsets. The estimate does not give a positive lower density.
+
+Davidson and Wooley \cite[Sections 2--4]{DW} prove the critical moment bound for perfect powers using polynomial translations, a uniform open set and a decomposition into blocks. We use those ideas. Our equations involve products in place of pure powers. The divisors at infinity need extra vanishing in adjunction, and an exceptional set in the factors must be converted into one in the $b_i$ to count arbitrary subsets $A$.
+
+\section{A projective family}
+
+We work over a fixed number field $K$, write $l=[K:\Q]$, and use the following consequence of \cite[Proposition 2.1]{DW} and \cite[Proposition 2.2]{DWK}. Assume BL over $\Q$. Let $T$ be a geometrically integral variety over $K$ and $Y\subseteq\PP^q\times T$ a closed family with geometrically integral fibres of positive dimension and of general type over a dense open in $T$. Then on the unique component dominating $T$ there is a dense open $U$ and a constant $C$ such that
+\begin{equation}\label{uniform}
+ \#(Y_t(K)\cap U)\le C\qquad(t\in T(K)).
+\end{equation}
+General type is tested on a smooth projective model. Our task here is to check this hypothesis for products of powers.
+
+Let $1\le i\le r$, $0\le j<r$ and put $h_j=r+j$. For a large integer $d$ set
+\[
+ D=d\sum_j h_j,\qquad m=r^2 d,\qquad q=m-2\ge r^2+2.
+\]
+Write $F_{\mathbf a}(\zz)=\sum_i a_i\prod_j z_{ij}^{h_j}$, where $\mathbf a$ varies in the torus $\mathbb G_m^r$. Choose homogeneous forms $L_{ij}(\uu)$ of degree $d$ in $q$ variables, with integral coefficients, such that at every geometric point of $\PP^{q-1}$ the vanishing members have independent differentials in a local trivialization. This holds for general coefficients by Bertini applied successively to each subcollection of the base point free systems. The integer grid is Zariski dense.
+
+For general $\mathbf a$, $F_{\mathbf a}(L)$ is not identically zero and its zero set is smooth wherever some row product is nonzero. Indeed, on this open the universal equation is smooth by the derivative in that row's coefficient. Apply generic smoothness for the projection to the coefficient space in characteristic zero. Nonvanishing of the polynomial holds on a nonempty open since every row product is nonzero as a polynomial.
+
+\begin{lem}\label{bundle}
+With these choices, consider the family $Y$ over $T=\mathbb G_m^r\times\A^{r^2}\times\A^1$ with parameters $(\mathbf a,\cc,n)$ given in $\PP^q$ by
+\begin{equation}\label{family}
+ F_{\mathbf a}(Z)-nw^D=0,\qquad
+ Z_{ij}=L_{ij}(\uu)+c_{ij}w^d,\qquad [\uu:w]\in\PP^q.
+\end{equation}
+Over a dense open of $T$ the fibres are geometrically integral of general type and dimension $q-1$.
+\end{lem}
+
+\begin{proof}
+On $w=1$ the total space is a graph over $(\mathbf a,\uu,\cc)$, isomorphic to the product of a torus and affine space. It dominates $T$ since the leading part $F_{\mathbf a}(L)$ in $\uu$ is generically nonzero of degree $D$. Generic smoothness gives a dense open of parameters with geometrically smooth affine fibres. Fix such a geometric fibre $V$ with $\mathbf a$ in the good open above. At infinity all its singular points are contained in
+\[
+ w=0,\qquad \prod_j L_{ij}=0\quad (1\le i\le r)
+\]
+by smoothness away from the base locus at infinity. Transversality gives dimension at most $q-1-r$ for this locus. A repeated component would be singular generically, and two distinct components would meet in dimension at least $q-2$ inside $\PP^q$, with singular intersection in the hypersurface. Both are impossible. Thus $V$ is integral, and it is normal by Serre's criterion for hypersurfaces.
+
+By adjunction $\omega_V=\mathcal O_V(D-q-1)$. For every homogeneous polynomial $G(\uu,w)$ of degree $r$ consider the section
+\begin{equation}\label{section}
+ G(\uu,w)\prod_{i,j}Z_{ij}^{\,j}\quad\text{of}\quad\omega_V^{\otimes r}.
+\end{equation}
+Indeed, $\sum_{i,j}j d=rD-rm$ and $m=q+2$. We check that the resulting rational pluriform on a smooth projective resolution of $V$ is regular.
+
+Consider a prime divisor $E$ on the resolution mapping into the singular locus. Write $v=\ord_E$. In an affine chart at the generic point of its centre, dehomogenize all forms and retain their names. Let $I_i$ consist of the indices $j$ for which $Z_{ij}$ vanishes along the centre. Each $I_i$ is nonempty. The functions $w$ and $z_{ij}=Z_{ij}$ for $j\in I_i$ extend to an \'etale coordinate system on the ambient space near this point, by independence on $w=0$. Locally the defining equation becomes
+\[
+ f=\sum_i U_i\prod_{j\in I_i} z_{ij}^{h_j}-nw^D=0
+\]
+with regular units $U_i$. No selected factor vanishes identically on $V$ since $d<D$. Put
+\[
+ \lambda_{ij}=v(z_{ij}),\qquad A_i=\sum_{j\in I_i} h_j\lambda_{ij},
+ \qquad A_*=\min_i A_i .
+\]
+Choose a selected coordinate $z$ in a row attaining $A_*$. Then
+\begin{equation}\label{diff}
+ v(f_z)=A_*-v(z).
+\end{equation}
+Differentiation of its monomial contributes exactly this order, whereas derivatives of the units give orders at least $A_*$, and $w$ is independent of $z$. All derivatives here are taken in the ambient coordinates before restriction.
+
+A local generator of the dualizing sheaf is represented, up to sign, by the wedge of the other $q-1$ coordinate differentials divided by $f_z$. Its order is at least
+\[
+ v(w)+\sum_{i,j\in I_i}\lambda_{ij}-1-A_* .
+\]
+In fact the numerator has order at least $v(w)+\sum\lambda_{ij}-v(z)-1$. In the wedge of differentials of regular functions, writing each as a uniformizer power times a unit shows that at most one differential can lose one order, since two copies of the uniformizer differential wedge to zero. Equation \eqref{diff} gives the stated bound. Consequently \eqref{section} has order at least
+\[
+ r(v(w)-1)+\sum_i A_i-r A_*\ \ge\ 0.
+\]
+Above the smooth locus regularity is immediate. The absence of poles in codimension one on the smooth resolution proves extension. The common factor of the sections is nonzero at the generic point. Their ratios therefore recover the degree-$r$ Veronese map on a dense open of $V$. The pluricanonical image has dimension $q-1$, proving general type.
+\end{proof}
+
+\section{Counting lifts and eliminating the factors}
+
+For $z\in K$ let $\|z\|$ be the maximum modulus over its embeddings in $\mathbb C$. Write $\mathcal O_K$ for the ring of integers.
+\begin{lem}\label{lift}
+Assume BL. For $r\ge2$ and $\eps>0$ there exists a nonzero homogeneous polynomial $H\in K[x_1,\ldots,x_r]$ with the following property. For any $\mathbf a\in(K^\times)^r$, $n\in K$, $X\ge2$, there are $O_{K,r,\eps}(X^\eps)$ arrays of nonzero algebraic integers $z_{ij}$ with $\|z_{ij}\|\le X$ satisfying
+\[
+ x_i=a_i\prod_j z_{ij}^{h_j},\qquad
+ \sum_i x_i=n,\qquad H(\mathbf x)\ne0 .
+\]
+\end{lem}
+\begin{proof}
+Choose $d$ large enough with $2l/d\le\eps$. Apply \eqref{uniform} to Lemma \ref{bundle}. On the dense affine graph in the dominating component we can take $(\mathbf a,\zz,\uu)$ as coordinates by writing
+\[
+ \cc=\zz-L(\uu),\qquad n=F_{\mathbf a}(\zz).
+\]
+Choose a nonzero polynomial $P(\mathbf a,\zz,\uu)$ over $K$ whose nonvanishing there implies membership in $U$, and a nonzero coefficient $J(\mathbf a,\zz)$ of $P$ as a polynomial in $\uu$.
+
+Fix $\mathbf a,n$. We first bound the number of arrays for which $J(\mathbf a,\zz)\ne0$. Let $B=X^{1/d}$. Each such array with $F_{\mathbf a}(\zz)=n$ supplies $\gg B^{lq}$ choices of $\uu\in\mathcal O_K^q$ with entries of size at most $B$ and $P(\mathbf a,\zz,\uu)\ne0$, for large $B$. Indeed the single-coordinate set has size $\asymp_K B^l$ by the lattice embedding, and a nonzero polynomial of bounded degree vanishes on at most a constant times the $(q-1)$st power of this size on the grid, by induction. Each $c_{ij}$ is integral of size $O(X)$, giving $O(B^{lm})$ choices for $\cc$. Each gives at most $C$ lifts in $U$ by \eqref{uniform} and a lift with its parameters determines $(\zz,\uu)$. This yields
+\begin{equation}\label{cost}
+ O(B^{l(m-q)})=O(X^{2l/d})
+\end{equation}
+uniformly in $\mathbf a,n$. Bounded $B$ is harmless.
+
+Substitute $a_i=x_i/\prod_j z_{ij}^{h_j}$ in $J$. This is an invertible Laurent change of variables, so some coefficient in the Laurent expansion in $\zz$ is a nonzero polynomial $H_0(\mathbf x)$. For any given array with $H_0(\mathbf x)\ne0$, the substitution
+\[
+ z_{ij}'=s_{ij}z_{ij},\qquad a_i'=a_i/\prod_j s_{ij}^{h_j}
+\]
+makes $J(\mathbf a',\zz')$ a nonzero Laurent polynomial in the $s_{ij}$. A fixed finite grid of positive integers for $s_{ij}$ suffices to find a nonzero value, by clearing a monomial and using the degree bound. Group by the grid choice. In each group $\mathbf a'$ is fixed, $\zz\mapsto\zz'$ is injective, the new sizes are $O(X)$ and the sum is unchanged. Apply \eqref{cost} to each group. Finally take a nonzero homogeneous component $H$ of $H_0$. If $H(\mathbf x)\ne0$, then $H_0(t\mathbf x)\ne0$ for some integer $1\le t\le 1+\deg H_0$. Apply the preceding bound with $(t\mathbf a,tn)$ for each such $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{block}]
+Use Lemma \ref{lift} over $\Q$ with the factors from \eqref{factor}, all at most $X$.
+\end{proof}
+
+For $K=\Q$ and positive summands with coefficients one, the following bound also occurs in \cite[Theorem A]{Two} under a truncated Vojta inequality. We need the number field version with arbitrary nonzero coefficients.
+
+\begin{cor}\label{binary}
+Assume BL. For a fixed number field $K$, let $b_1,b_2$ range over nonzero algebraic integers of size at most $X$ whose principal ideals have every positive prime ideal exponent at least two. Uniformly in $a_1,a_2,n\in K^\times$, the equation $a_1 b_1+a_2 b_2=n$ has $O_{K,\eps}(X^\eps)$ solutions.
+\end{cor}
+\begin{proof}
+Each $(b)$ factors as $I^2J^3$ with integral ideals $I,J$ of norm at most $X^l$, by separating odd exponents. Fix integral ideal representatives of the ideal classes. Choose representatives $A,B$ such that $IA=(z_0)$ and $JB=(z_1)$ are principal. By the unit theorem we may choose generators with all conjugate moduli comparable, up to fixed constants, to the $l$th root of their respective ideal norms. In particular their sizes are $O_K(X)$. Then $b/(z_0^2z_1^3)$ generates $(A^2B^3)^{-1}$. It belongs to one of finitely many fixed classes modulo squares of units. Write it as $\gamma u^2$ with $\gamma$ in a fixed finite set. Every conjugate of $z_0,z_1$ is bounded below by a positive constant, so $\|u\|\ll_K X^{1/2}$. Absorb $u$ into $z_0$. The new sizes are $O_K(X^{3/2})$.
+
+Group by the two choices of $\gamma$, absorb them into the coefficients and use Lemma \ref{lift} with $r=2$ and smaller exponent. The exceptional points satisfy $H(a_1 b_1,a_2 b_2)=0$ on $x_1+x_2=n$. This line is not contained in the zero set of a nonzero homogeneous polynomial since $n\ne0$, so at most $\deg H$ pairs remain.
+\end{proof}
+
+\section{From blocks to weighted moments}
+
+\begin{lem}\label{grid}
+Let $W$ be an affine algebraic set in $l$ coordinates over an algebraically closed field, of dimension at most $d$. For every nonempty finite subset $A$ of the field,
+$\#(W\cap A^l)\ll_W |A|^d$.
+\end{lem}
+\begin{proof}
+Work on each irreducible component. Choose a transcendence basis from the coordinate functions, of size at most $d$. Every other coordinate satisfies a polynomial relation over these coordinates with nonzero leading coefficient. Off the zero set of the product of these coefficients the number of choices of all other coordinates is bounded for each choice of basis coordinates. On the remaining proper closed subset use induction on dimension, starting with the finite case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+First take an indicator of a nonempty $A$. By orthogonality the moment counts the solutions in the theorem. For every $r$-element subset $I$ of the $2r$ indices apply Theorem \ref{block} with exponent $\eps/2$ and the signs inherited from the equation. When $H_I(\bb_I)\ne0$, fixing the complementary $r$ entries leaves $O(X^{\eps/2})$ possibilities. Summing over the finitely many $I$ gives $O(X^{\eps/2}|A|^r)$.
+
+On the simultaneous zero set of the $H_I$, every irreducible component has dimension at most $r-1$. Indeed any $r$ coordinate functions satisfy a nontrivial polynomial relation on that component. A transcendence basis can be chosen from the coordinates. Lemma \ref{grid} therefore bounds the remaining count by $O(|A|^{r-1})$. All the algebraic sets here are fixed independently of $A$ and $X$.
+
+For arbitrary weights normalize $\sum |w_b|^2=1$, the zero vector being trivial. The part with $|w_b|\le X^{-2}$ contributes at most $X^{-1}$ in supremum norm. Partition the rest into $O(\log(2X))$ classes $A_j$ on which $2^{-j-1}<|w_b|\le2^{-j}$. Expanding the moment and taking absolute values bounds the $L^{2r}$ norm of each class by
+\[
+ \ll X^{\eps/(4r)}2^{-j}|A_j|^{1/2}.
+\]
+Sum by the triangle inequality and Cauchy--Schwarz. The loss of $O((\log(2X))^{1/2})$ in norm is absorbed in $X^{\eps/(4r)}$, proving \eqref{restriction}.
+\end{proof}
+
+\section{Exceptional curves for three summands}\label{exceptionalsec}
+
+We now prove Theorem \ref{large}. Fix a small $\eta>0$. Apply Theorem \ref{block} with $r=3$, $a_i=1$, $X=\max(2,n)$ and exponent $\eta$. At most $O_\eta(n^\eta)$ triples lie outside the projective locus
+\[
+ H(b_1,b_2,b_3)=0\qquad\text{in }\PP^2.
+\]
+We may ignore the empty locus if $H$ is constant. For fixed $n$, each projective point of coordinate sum different from zero gives at most one triple. We only need points of multiplicative projective height at most $n$. All curves below are fixed once $\eta$ is fixed.
+
+Consider the finitely many geometric irreducible components with a positive real point and not contained in the line of coordinate sum zero. A component not defined over $\Q$ has rational points only in its finite intersection with a distinct conjugate. For the others pass to the smooth projective normalization over $\Q$, setting aside finitely many singular points. Genus at least two gives finitely many rational points by BL. In genus one, if there is a rational point then the curve is elliptic and the count is $O((1+\log n)^A)$ for a fixed $A$. Indeed the pullback of a line is ample, so its logarithmic height bounds the canonical height up to constant factors and an additive constant by ample height comparison. Use the positive definite canonical height on the Mordell--Weil group modulo torsion. Finally a genus-zero normalization with a rational point is $\PP^1$.
+
+Write its morphism as $[P_1:P_2:P_3]$ using integral binary forms of degree $D\ge1$ without a common geometric zero on $\PP^1$. Put $G=\sum_iP_i$. For a primitive integral pair $(a,q)$ the gcd $g$ of the three values divides a fixed integer $C_0$. Indeed the ideal of the forms contains fixed nonzero integer multiples of powers of each variable by the homogeneous Nullstellensatz. Also $\max_i|P_i(a,q)|\asymp\max(|a|,|q|)^D$ by compactness. Thus $\max(|a|,|q|)\ll n^{1/D}$ and, for the points of interest,
+\begin{equation}\label{divisor}
+ b_i=\frac{nP_i(a,q)}{G(a,q)},\qquad G(a,q)\mid C_0 n,\qquad G(a,q)\ne0.
+\end{equation}
+
+If $G$ has two distinct geometric zeros, work over a fixed splitting field $K$. Two independent integral linear factors evaluated at $(a,q)$ each divide a fixed integer multiple of $n$ in $\mathcal O_K$, by clearing denominators in the factorization and using \eqref{divisor}. Each has $O_\eta(n^\eta)$ possible values, with the exponent as small as desired. To see this, there are $n^{o(1)}$ ideal divisors, by prime ideal factorization and the ordinary divisor bound. For each ideal, generators of size $O(n)$ differ by units whose logarithms lie in a box of side $O(1+\log n)$, since nonzero integral elements of that size have each conjugate bounded below by an inverse power of $n$. The unit theorem gives a polylogarithmic bound. The two values determine $(a,q)$. Taking smaller exponents in these estimates gives $O_\eta(n^\eta)$ pairs.
+
+\subsection{One pole}
+
+If $G$ has a unique geometric zero it is rational. Change parameter over $\Q$ to move this zero to infinity and again clear denominators, updating $C_0$. Now $G(a,q)=c_0q^D$ for a fixed nonzero integer $c_0$. We take $q>0$ and write $f_i(t)=P_i(t,1)/c_0$. Thus
+\begin{equation}\label{poly}
+ \sum_i f_i(t)=1,\qquad b_i=n f_i(a/q),\qquad |a|\ll q .
+\end{equation}
+The maximum degree is $D$ because the forms have no common zero at infinity. The last bound follows from $0<f_i(a/q)<1$ and the growth of a nonconstant polynomial. We discard any curve for which simultaneous positivity is impossible.
+
+For a fixed positive integer $C$ depending on the parametrization, every pair in \eqref{poly} satisfies
+\begin{equation}\label{L}
+ Cn=q^D L,\qquad L\in\FF_3.
+\end{equation}
+Indeed, for each prime $p$, the minimum of the valuations of the $b_i$ equals $v_p(n)-D v_p(q)-v_p(c_0)+v_p(g)$, which is zero or at least three. Outside the primes dividing $c_0 C_0$ this proves the assertion with $C=1$. At the finitely many remaining primes $C=(|c_0|C_0)^4$ makes the valuation of $L$ at least three.
+
+Call a finite geometric root of some $f_i$ \emph{bad} if it occurs with multiplicity one or two in at least one of the polynomials. Let $K$ contain all the roots. For each bad root $\alpha$, choose a fixed integer $u_\alpha>0$ with $u_\alpha\alpha$ integral and put
+\[
+ y_\alpha=u_\alpha(a-\alpha q).
+\]
+Outside a fixed finite set of rational primes and the primes dividing $L$, every nonzero prime ideal valuation of $y_\alpha$ is at least two, or at least three if $\alpha$ occurs simply. In fact exclude the primes below ramification, denominators, nonunit leading constants, $C$, the $u_\alpha$ and the differences of distinct roots. If a remaining prime ideal divides $y_\alpha$, it cannot divide $q$ by primitivity. At this prime $n$ is a unit, and the valuation of $b_i$ is the multiplicity in $f_i$ times the valuation of $y_\alpha$ whenever $f_i(\alpha)=0$. This gives the claim.
+
+If there are two distinct bad roots $\alpha,\beta$, multiply both $y_\alpha,y_\beta$ by $(C' L)^2$ for a fixed integer $C'$ divisible by every prime in the fixed exceptional set. The two resulting algebraic integers have square-full ideals, sizes $O(L^2q)=O(n^2)$, and a fixed nontrivial linear combination equals $(C'L)^2(\beta-\alpha)q\ne0$, using coefficients $1/u_\alpha,-1/u_\beta$. For fixed $n,q$ apply Corollary \ref{binary} with exponent $\eta/4$. There are $n^{o(1)}$ choices of $q$ by \eqref{L} and each pair determines $a$. Taking a sufficiently small exponent in the corollary gives $O_\eta(n^\eta)$ triples in this case too.
+
+\subsection{Low degrees and positivity}
+
+We are left with at most one bad root. If it exists it is rational. For $D\ge6$ use $m=1$. For $D<6$ put $m=3$ if there is a simple root, $m=2$ if there is a bad root but no simple one, and $m=1$ otherwise. We claim the only possibilities satisfy
+\begin{equation}\label{degrees}
+ (m=1,\ D\ge6),\qquad (m=2,\ D\ge5),\qquad (m=3,\ D\ge4).
+\end{equation}
+
+Indeed, if any of these lower bounds fails, each nonconstant $f_i$ has just one distinct root. For $m=1$ two distinct roots cost degree at least six. For $m=2$ they cost at least five, and for $m=3$ at least four. Thus each nonconstant $f_i$ is a scalar times a shifted power. For $D\le2$ all these roots must be the same bad root. The nonconstant terms would sum identically to zero, contradicting positivity.
+
+Suppose $D\ge3$. At least two terms have degree $D$. If all three do, group by shift. Comparing the three leading coefficients with zero gives a Vandermonde system on at most three shifts, so all grouped coefficients vanish, contradicting the constant sum. With just two terms of degree $D$, they have the form $A(t-u)^D,-A(t-v)^D$. Equal shifts contradict positivity. Otherwise the third term has degree $D-1$. Its derivative is proportional to
+$(t-u)^{D-1}-(t-v)^{D-1}$, which has $D-2$ distinct roots, corresponding to the nonidentity $(D-1)$st roots of unity. This is impossible for a shifted power if $D\ge4$. For $D=3$ the first two sum to
+\[
+ A(v-u)\left(3(t-(u+v)/2)^2+(v-u)^2/4\right).
+\]
+All shifts are real because they are unique roots of rational polynomials. The third term is a shifted square vanishing at the midpoint, so evaluating there forces $A(v-u)>0$. The third term is then everywhere nonpositive. This proves \eqref{degrees}.
+
+\section{Counting the denominators}\label{countsec}
+
+For $m>1$ let
+\[
+ W_m(L)=\prod_{p\mid L}(1+p^{-1/m}+\cdots+p^{-(m-1)/m}),
+ \qquad W_1(L)=1.
+\]
+For fixed $n,q$ in \eqref{L}, the number of admissible $a$ is
+\begin{equation}\label{anum}
+ \ll q^{1/m} W_m(L).
+\end{equation}
+For $m=1$ use $|a|\ll q$. Otherwise the unique bad root is rational, and $y_\alpha$ is a nonzero rational integer of absolute value $O(q)$. Outside the primes dividing $C'L$ each positive exponent is at least $m$. Factor its absolute value as $hz$, where $z\in\FF_m$ and $h$ is supported on those primes with each exponent less than $m$, by removing the residues modulo $m$ there. For each $h$, \eqref{tail} gives $O((q/h)^{1/m})$ possibilities. Summing proves \eqref{anum}.
+
+These observations give the pointwise bound. For $m>1$ there are $n^{o(1)}$ choices of $q$ and $W_m(L)\ll_\rho n^\rho$ for any $\rho>0$. Their contribution is $O_\rho(n^{1/(mD)+\rho})$ after adjusting $\rho$, which suffices by \eqref{degrees}. For $m=1$ use the stronger bound $O(\varphi(q))$ for the number of coprime numerators in $|a|\ll q$, where $\varphi$ is Euler's totient. Every $q$ with $q^D\mid Cn$ divides $Q=\prod_p p^{\lfloor v_p(Cn)/D\rfloor}$. Their total contribution is $O(\sum_{q\mid Q}\varphi(q))=O(Q)=O(n^{1/D})$. Take $\eta<1/6$ in the earlier bounds. Also \eqref{degrees} and \eqref{L} give $Cn\in\FF_3$ for all these remaining curves. For the last claim in Theorem \ref{large}, choose $\eta<\eps$ and increase the constants $C$ to a common multiple by taking the fourth power of their product, so that each quotient by an original $C$ is cube-full.
+
+\begin{lem}\label{distribution}
+Fix $m,D$ satisfying \eqref{degrees} and put
+\[
+ B(N)=\sum_{\substack{q^DL=N\\ L\in\FF_3}} q^{1/m} W_m(L).
+\]
+For $Y,T\ge1$ one has $\#\{N\le Y:B(N)\ge T\}\ll_{m,D} Y^{1/3}/T$.
+\end{lem}
+
+\begin{proof}
+Put $\lambda=D/3\ge 1+1/m$. The number of $N$ admitting any $q\ge T^m$ is
+\[
+ \ll Y^{1/3}\sum_{q\ge T^m}q^{-\lambda}\ll Y^{1/3}/T .
+\]
+For the remaining $q$ we estimate a second moment. We use
+\begin{equation}\label{weight}
+ \sum_{L\in\FF_3(Z)} W_m(L)^2\ll_m Z^{1/3}\qquad(Z\ge1).
+\end{equation}
+Indeed $W_m$ is submultiplicative and depends only on prime support. Expanding $W_m(x)^2=\sum_{h\mid x,\ h\ {\rm squarefree}}\prod_{p\mid h}(W_m(p)^2-1)$ gives $\sum_{x\le V} W_m(x)^2\ll V$ since $W_m(p)^2-1=O(p^{-1/m})$. Write $L=d x^3$ as in \eqref{factor} with $r=3$. The sum of $W_m(d)^2 d^{-1/3}$ over the allowed $d$ converges by its Euler product, proving \eqref{weight}.
+
+Let $B_Q$ be the sum restricted to $Q\le q<2Q$, $q<T^m$. In the square, write $q=g u$, $q'=g v$ with $(u,v)=1$. Then
+\[
+ N=(guv)^D L_0,\qquad L=v^D L_0,\qquad L'=u^D L_0.
+\]
+Here $L_0$ is cube-full since it is the gcd of $L,L'$. By \eqref{weight} the sum of the products of the two weights for this pair of denominators is
+$\ll W_m(u)W_m(v)Y^{1/3}(guv)^{-\lambda}$. Hence
+\begin{align*}
+ \sum_{N\le Y} B_Q(N)^2
+ &\ll Q^{2/m}Y^{1/3}
+ \sum_{g\le2Q}g^{-\lambda}
+ \left(\sum_{Q/g\le u<2Q/g} W_m(u)u^{-\lambda}\right)^2\\
+ &\ll Q^{2/m}Y^{1/3}Q^{2-2\lambda}
+ \sum_{g\le 2Q}g^{\lambda-2}
+ \ll Y^{1/3} Q^{2/m+1-\lambda}
+ \le Y^{1/3} Q^{1/m}.
+\end{align*}
+We used the first moment bound for $W_m$ from Cauchy--Schwarz and $\lambda>1$. Sum the square roots of these estimates over dyadic $1\le Q<T^m$ by the triangle inequality. The squared norm is $O(Y^{1/3}T)$, so Chebyshev's inequality gives the result.
+\end{proof}
+
+Take $\eta<\delta$ above. The $O_\eta(n^\eta)$ terms contribute less than $T/2$ for large $X$ and $T\ge X^\delta$. For each of the finitely many remaining curves \eqref{anum} bounds its contribution by a constant times $B(Cn)$. Lemma \ref{distribution} with $Y=CX$ and a fixed fraction of $T$, followed by a union bound, proves \eqref{up}.
+
+\subsection{Matching lower bound}
+
+For $1\le t\le q/2$ we have the identity
+\begin{equation}\label{identity}
+ 16 q^6=16t^6+8(q^2+qt-t^2)^3+8(q^2-qt-t^2)^3 .
+\end{equation}
+It follows by expanding the two cubes. All three summands are positive and cube-full, and the first distinguishes the choices of $t$. Multiplication by $v^3$ therefore gives $R(16 q^6 v^3)\ge\lfloor q/2\rfloor$ for every positive integer $v$.
+
+Take integers $4T\le q\le 8T$ and squarefree $1\le v\le (X/16)^{1/3}/q^2$. The resulting integers are distinct by the unique squarefree decomposition of $q^2 v$. For $T\le cX^{1/6}$ with $c$ small enough the upper limit on $v$ is at least two. A positive proportion up to every such limit are squarefree, for instance by the union bound over multiples of $j^2$ for $j\ge2$. Summing $\gg X^{1/3}/q^2$ over these $q$ proves \eqref{low} and finishes Theorem \ref{large}.
+
+\section{The exact upper limit for cube-full summands}\label{dominant}
+
+The curve in \eqref{identity} accounts for the entire leading term at the scale of the largest multiplicities. Set $\tau=(\sqrt5-1)/2$. For $e=v_2(n)$ define $M(n)=0$ if the odd part of $n$ is not cube-full or if $e\notin\{1\}\cup[4,\infty)$. Otherwise put
+\[
+ M(n)=2^{\lfloor(e-4)/6\rfloor}
+ \prod_{\substack{p\mid n\\p>2}}
+ p^{\lfloor v_p(n)/6\rfloor-\mathbf 1_{v_p(n)\bmod 6\in\{1,2\}}}.
+\]
+This can be a half-integer when $e=1$.
+
+\begin{thm}\label{exact}
+Assume BL. Then
+\[
+ R(n)=6\lfloor\tau M(n)\rfloor+O(n^{1/7}),\qquad
+ \limsup_{n\to\infty}\frac{R(n)}{n^{1/6}}=\frac{6\tau}{16^{1/6}} .
+\]
+\end{thm}
+
+\begin{proof}
+Fix $\eta<1/7$ in Section \ref{exceptionalsec}. Curves with two bad roots and all contributions before the one-pole case give $O(n^\eta)$. For one bad root use $m=2$ or $3$ in \eqref{anum} even for $D\ge6$. This gives $O_\rho(n^{1/10+\rho})$ for any $\rho>0$. For $D\ge7$ the totient estimate already gives $O(n^{1/7})$. By \eqref{degrees} we need classify only \eqref{poly} with $D=6$ and no bad root. Every term of degree six is a constant times the cube of a monic quadratic, since its root multiplicities must be $6$ or $3+3$. The monic quadratic has rational coefficients by uniqueness of the monic cube root.
+
+\smallskip\noindent
+\textbf{Two terms of degree six.}
+Their sum must be $A(P^3-Q^3)$ with monic quadratics that are distinct by simultaneous positivity. Write $S=(P+Q)/2$ and $\ell=P-Q$. The sum is $A(3\ell S^2+\ell^3/4)$. The third term has degree four or five and just one root, which we shift to zero. If $\ell$ is constant then $S^2=t^4+\text{constant}$, forcing $S=t^2$. The constant term gives $A\ell^3/4=1$, and the third term $-3A\ell t^4$ cannot be positive.
+
+If $\ell=c(t-v)$, $c\ne0$, the third term is $-3Ac t^5$ by its leading coefficient. Evaluating at $v$ gives $-3Ac v^5=1$, so $v\ne0$. Rearrangement yields
+\[
+ S^2+\frac{c^2}{12}(t-v)^2=t^4+vt^3+v^2t^2+v^3t+v^4.
+\]
+Write $S=t^2+s t+b$. The cubic and linear coefficients give $s=v/2$, $b=v^2+c^2/6$. The quadratic coefficient would require $v^2/4+2v^2+5c^2/12=v^2$, impossible over the reals.
+
+\smallskip\noindent
+\textbf{Three terms of degree six.}
+Write $f_i=A_i(t^2+u_i t+v_i)^3$ and $S_j=\sum_i A_i u_i^j$. The top three coefficients give
+\[
+ S_0=S_1=0,\qquad \sum_i A_i(v_i+u_i^2)=0 .
+\]
+If two $u_i$ agree, all do, since each $A_i\ne0$. In that case three shifted cubes in $t^2+u_1t$ cannot sum to one by the Vandermonde argument above. Hence $S_2\ne0$, again by Vandermonde. Orthogonality to $(A_i)_i$ gives $v_i=b+d u_i-u_i^2$. Translating $t$ by $s$ changes $d$ to $d+5s$, so take $d=0$.
+
+The cubic coefficient is $-5S_3=0$. Expanding the polynomial with roots $u_i$ and summing its values with weights $A_i$ gives $S_3=(\sum_i u_i)S_2$, hence $\sum_i u_i=0$. The quadratic coefficient is $-3b S_2=0$, so $b=0$. The linear coefficient is then $3S_5=0$. The same cubic recurrence gives $S_5=(\prod_i u_i)S_2$, so one $u_i$ vanishes. After permutation we have $(u_1,u_2,u_3)=(0,h,-h)$, $A_2=A_3=-A_1/2$ and $A_1h^6=1$ by the constant term. All changes of parameter are rational since the monic quadratics are rational. Putting $z=t/h$ and possibly interchanging the last two terms gives the normalized triple
+\begin{equation}\label{param}
+ \left(z^6,\ \tfrac12(1+z-z^2)^3,\ \tfrac12(1-z-z^2)^3\right),
+ \qquad 0<|z|<\tau .
+\end{equation}
+
+\smallskip\noindent
+\textbf{Counting the rational parameters.}
+Take $z=a/q$ in lowest terms with $q>0$ and $k=n/q^6$. Multiplying \eqref{param} by $n$ gives $k a^6$ and $k(q^2\pm aq-a^2)^3/2$. For odd $p$, at least one of $a,q^2+aq-a^2,q^2-aq-a^2$ is a unit. Thus $v_p(k)$ must be zero or at least three, and this suffices at $p$. Equivalently the odd part of $n$ is cube-full and the odd part of $q$ divides the odd product in $M(n)$. Both parentheses are odd. At two we need $v_2(k)\ge4$ or $v_2(k)=1$ with $a$ even. In the latter case $q$ is odd, so $e=1$.
+
+If $M(n)=0$ there is no admissible parameter. Otherwise they are precisely $z=j/M(n)$ with $j$ an integer and $0<|j|<\tau M(n)$. Indeed for $e\ge4$ the denominator must divide $M(n)$, while for $e=1$ it must divide the odd integer $2M(n)$ and the numerator must be even. Irrationality of $\tau$ gives $2\lfloor\tau M(n)\rfloor$ parameters. The first entry in \eqref{param} is the unique rational cube since half a nonzero rational cube cannot be a rational cube. It determines $|z|$, and changing the sign interchanges two distinct entries. Its three possible positions therefore give exactly $6\lfloor\tau M(n)\rfloor$ ordered triples. All are genuine representations regardless of the choice of exceptional polynomial. The preceding classification bounds every other representation by a total of $O(n^{1/7})$.
+
+Finally $M(n)\le(n/16)^{1/6}$ directly from the exponents. Equality holds at $n=16q^6$ for every $q\ge1$. This proves both assertions.
+\end{proof}
+
+\section{Positive cubes and fixed diagonal forms}\label{ordinary}
+
+For comparison, write $R_{\rm cub}(n)$ for the number of ordered positive integer solutions of $x_1^3+x_2^3+x_3^3=n$. The classical obstruction of Mahler \cite{Mahler} supplies many representations of twelfth powers. We obtain a matching upper bound and a distribution estimate.
+
+\begin{thm}\label{pure}
+Assume BL. Then $R_{\rm cub}(n)\ll n^{1/12}$. There is an absolute $c'>0$ such that, for every fixed $0<\delta<1/12$ and sufficiently large $X$,
+\[
+ \#\{n\le X:R_{\rm cub}(n)\ge T\}\asymp_\delta X^{1/3}T^{-3}
+ \quad(X^\delta\le T\le c'X^{1/12}).
+\]
+The lower bound holds without BL. If $a_1,a_2,a_3$ are fixed positive integers and $\sum_i a_i x_i^3=0$ has no nonzero rational solution, then the number of ordered positive integer solutions of $\sum_i a_i x_i^3=n$ is $O_{\mathbf a,\eps}(n^\eps)$ for every $\eps>0$.
+\end{thm}
+
+\begin{proof}
+Use Theorem \ref{block} with $b_i=x_i^3$ and pull the exceptional locus back to the plane of roots. This gives a nonzero homogeneous polynomial $H(a_1 x_1^3,a_2 x_2^3,a_3 x_3^3)$. As before, each rational projective point of interest has height at most $n$ and yields at most one solution. Repeat the normalization and height argument of Section \ref{exceptionalsec} with forms $P_i$ of degree $d$ parametrizing the roots. In this case $G=\sum_i a_i P_i^3$ and, for $g=\gcd(P_1(a,q),P_2(a,q),P_3(a,q))\mid C_0$, the integral roots are $x_i=hP_i(a,q)/g$ for a nonzero integer $h$. A component with $G$ identically zero contributes nothing. Otherwise $G(a,q)\mid C_0^3 n$ and $\max(|a|,|q|)\ll n^{1/(3d)}$ since $x_i\le n^{1/3}$. As before, all contributions are $O_\eta(n^\eta)$ for any prescribed $\eta>0$ except possibly when $G$ has just one geometric zero. That zero would be rational and its image under the parametrization would give a nontrivial rational zero of the diagonal form. This proves the last assertion. For example $x_1^3+2x_2^3+4x_3^3$ has no such zero, by comparing the distinct valuations modulo three at the prime two among its nonzero terms.
+
+Now take all $a_i=1$. In the one-zero case move the zero to infinity and update $C_0$ for the new integral parametrization. Write $A,B,C$ for the three polynomials $P_i(t,1)$, ordered by decreasing degree and with signs simultaneously changed if necessary. Then
+\[
+ A^3+B^3+C^3=c_0>0,\quad
+ G(a,q)=c_0 q^{3d},\quad
+ n=c_0 q^{3d} h^3/g^3
+\]
+where $q,h>0$. Simultaneous positivity at $a/q$ implies $|a|\ll q$. We show $d\ge4$. At least two polynomials have degree $d$. By Fermat's theorem for exponent three, the leading coefficients cannot all be nonzero in degree $d$, so $\deg C<d$ and the leading terms of $A$ and $B$ cancel. The polynomial $A+B$ is not identically zero by simultaneous positivity. If $j=\deg(A+B)$, then
+\[
+ 3\deg C=2d+j,\qquad 0\le j<d
+\]
+by factoring $A^3+B^3$. For $d\le3$ the only possibility is $d=3$, $j=0$, $\deg C=2$. In that case $A+B=s$ is a positive constant, and
+\[
+ \tfrac{3s}{4}(A-B)^2+C^3=c_0-s^3/4 .
+\]
+A nonzero right side gives a nonconstant map from $\PP^1$ to the smooth projective genus-one model of this cubic, impossible by Riemann--Hurwitz. A zero right side contradicts positivity of $C$ at the parameter of interest. Hence $d\ge4$.
+
+For this fixed curve there is a positive integer $M=C_0^3 c_0^2$ such that $Mn=w^3$ with $w=c_0 q^d h C_0/g$ an integer. In particular $q^d\mid w$. Put $Q=\prod_p p^{\lfloor v_p(w)/d\rfloor}$. As in Section \ref{countsec}, counting primitive numerators over all $q\mid Q$ gives $O(Q)=O(n^{1/12})$ solutions. For a curve to contribute at least a constant multiple of $T$, one must have $Q\gg T$. Counting $w\le(MX)^{1/3}$ divisible by such a $Q^d$ gives
+\[
+ \ll X^{1/3}\sum_{Q\gg T} Q^{-d}\ll X^{1/3}T^{-3}.
+\]
+Take $\eta<\delta$ and sum over the finitely many curves. This proves both upper bounds.
+
+For the lower bound use Mahler's identity \cite{Mahler,Maynard}
+\[
+ q^{12}=(9t^4)^3+(q^4-9qt^3)^3+(3q^3t-9t^4)^3 .
+\]
+All three roots are positive for $1\le t\le q/3$. Scale by $v^3$ with $v$ fourth-power-free, take $4T\le q\le 8T$ and $1\le v\le X^{1/3}/q^4$. For sufficiently small $c'$ the latter upper limit is at least two. The integers $q^{12}v^3$ are distinct by the unique decomposition of $q^4v$ and there are $\gg\sum_q X^{1/3}/q^4\gg X^{1/3}T^{-3}$ of them.
+\end{proof}
+
+\subsection{The leading term for positive cubes}
+
+Here too there is an exact upper limit. Define $J(n)=0$ unless $n=W^3$ for an integer $W$. In the latter case set
+\[
+ J(n)=3^{\lfloor(v_3(W)-2)/4\rfloor}
+ \prod_{\substack{p\mid W\\ p\ne3}}p^{\lfloor v_p(W)/4\rfloor}.
+\]
+\begin{thm}\label{mahler}
+Assume BL. Then
+\[
+ R_{\rm cub}(n)=6\lfloor\sqrt[3]{3}\,J(n)\rfloor+O(n^{1/15}),
+ \qquad
+ \limsup_{n\to\infty}\frac{R_{\rm cub}(n)}{n^{1/12}}=\frac6{3^{1/6}}.
+\]
+\end{thm}
+
+\begin{proof}
+In the proof of Theorem \ref{pure} take $\eta<1/15$. The one-pole curves with $d\ge5$ contribute $O(n^{1/15})$ by the same totient bound. It remains to classify the case $d=4$. Here $3\deg C=8+j$ implies $j=1$ and $\deg C=3$. At the rational zero of $A+B$ we have $C^3=c_0$, so $c_0$ is a rational cube. Divide the three polynomials by its positive cube root and take $s=A+B$ as the new parameter. We have
+\[
+ A^3+B^3+C^3=1,\qquad 3s(A-B)^2=4(1-C^3)-s^3,\qquad C(0)=1.
+\]
+Comparing leading coefficients gives a negative leading coefficient $-w$ for $C$. Set
+\[
+ x=w^{1/3}s,\quad N=-C=x^3+a x^2+b x-1,\quad
+ P=\tfrac12\sqrt{3/w^{1/3}}\,(A-B),\quad \theta=1/(4w)>0 .
+\]
+Then $P^2=(N^3+1)/x-\theta x^2$. Interchange $A,B$ if needed so that $P$ is monic of degree four.
+
+Put $u=a/2$, $v=b-u^2$ and $y=1/x$. By the equation for $P^2$, the polynomial $y^4 P(1/y)$ agrees modulo $y^6$ with the formal power series
+\begin{align*}
+ \big((1+uy)^2+vy^2-y^3\big)^{3/2}
+ &\equiv (1+uy)^3+\tfrac32(1+uy)(vy^2-y^3)\\
+ &\hspace{9mm}+\tfrac38(vy^2-y^3)^2/(1+uy)\pmod {y^6}.
+\end{align*}
+Indeed the corrections to the square start in degree six, and both square roots have constant term one. The coefficient of $y^5$ must vanish, giving $v(2+uv)=0$. Write $P_i$ for the coefficient of $x^i$ in $P$. The expansion and the two lowest coefficients of the original equation give
+\begin{align*}
+ P_0&=-3u/2+3v^2/8, & P_1&=u^3+3uv/2-3/2,\\
+ P_0^2&=3b, & 2P_0P_1&=3a-3b^2 .
+\end{align*}
+If $v=0$ then $P_0^2=3u^2$ gives $u=0$. Otherwise put $v=-2/u$. The linear coefficient equation simplifies to $u^3=-1$, so $u=-1,v=2$. This gives
+\[
+ P=x^4-3x^3+6x^2-11x/2+3,\qquad N=x^3-2x^2+3x-1.
+\]
+The coefficient of $x^2$ would give $265/4=66-\theta$, impossible. Thus $u=v=0$, $P=x^4-3x/2$, $\theta=3/4$, $w=1/3$. Returning to $s$ gives precisely the curve of Mahler,
+\begin{equation}\label{mah}
+ (A,B,C)=(s^4/9,\ s-s^4/9,\ 1-s^3/3),\qquad 0<s<\sqrt[3]3 .
+\end{equation}
+
+The roots of a representation from this curve are a common rational multiple of \eqref{mah}, so $n=W^3$ and the multiple equals $W$. The condition $Ws^4/9\in\ZZ$ is equivalent to $s=j/J(n)$ for an integer $j$. Indeed at every prime $p$ it says $v_p(s)\ge-\lfloor (v_p(W)-2\mathbf 1_{p=3})/4\rfloor$. These inequalities also imply $Ws,Ws^3/3\in\ZZ$. Thus we have exactly $\lfloor\sqrt[3]3\,J(n)\rfloor$ parameters before permutations. There are no collisions among the six permutations or between parameters. Indeed put $r_0=v_3(s)$. The valuations of $(A,B,C)$ are $(4r_0-2,r_0,0)$ if $r_0\ge1$ and $(4r_0-2,4r_0-2,3r_0-1)$ otherwise. In the first case all are distinct and $C$ has smallest valuation. In the second case $C$ has the unique largest valuation. Thus the unordered triple identifies $C$, which determines $s$, and $A=B$ would require $2s^3=9$, impossible over $\Q$. This proves the claimed formula. Finally $J(n)\le(W/9)^{1/4}$ for cubes, with equality at $W=9q^4$. This gives the upper limit.
+\end{proof}
+
+\section{The remaining density issue}
+
+To treat the precise convention of problem 940 for $r=3$, let $R_{\le3}(n)$ count all ordered representations with one, two or three positive cube-full summands. Since $\FF_3\subseteq\FF_2$, Corollary \ref{binary} gives
+\[
+ 0\le R_{\le3}(n)-R(n)\ll_\eps n^\eps .
+\]
+Thus Theorem \ref{exact} holds unchanged with $R_{\le3}$ in place of $R$. The two bounds for $N(X,T)$ also carry over. For the upper bound take $\eps<\delta$ and use \eqref{up} at threshold $T/2$ with exponent $\delta/2$. For the lower bound keep all the three-term representations.
+
+Write $R_X(n)$ for the number of ordered $r$-tuples in $\FF_r(X)^r$ with sum $n$. Let $D_{r,\eps}$ be the implied constant in Theorem \ref{block} with $a_i=1$. Then
+\[
+ \sum_{n:R_X(n)>2D_{r,\eps} X^\eps} R_X(n)\ll_{r,\eps} X^{1-1/r}.
+\]
+Indeed each such fibre consists at least half of exceptional inputs, and the total number of these inputs is $O(|\FF_r(X)|^{r-1})$ by the grid bound. This controls the total mass in very large fibres. A density-zero conclusion would require that for every fixed $K$ the mass on fibres of size at most $K$ be $o(X)$. Conversely that condition would suffice, since there are $O(X/K)$ larger fibres and sums with fewer terms give $o(X)$ distinct values. In using this equivalence one may count the whole support in $[1,rX]$, since it contains every exactly $r$-term sum up to $X$. The bounds above allow the bulk of the mass to have slowly growing multiplicity.
+
+\medskip\noindent
+\textbf{Research note.} This draft and its finite checks were developed with OpenAI Codex. Separate AI reviewers examined the arguments, including the two low-degree classifications. These checks do not constitute human peer review or formal verification. The reproducible computations in \texttt{energy\_check.py} are independent of the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom}
+T.~F. Bloom, \href{https://www.erdosproblems.com/940}{Erd\H os problem 940}, problem statement and references.
+\bibitem{DW}
+M. Davidson and T.~D. Wooley,
+\href{https://hexagonmath.org/pdf/2612.01182v2}{\emph{Bombieri--Lang, Hypothesis K$^*$, and Waring's problem}},
+preprint, version 2, December 2026.
+\bibitem{DWK}
+M. Davidson and T.~D. Wooley,
+\href{https://hexagonmath.org/pdf/2612.01183v1}{\emph{Bombieri--Lang, Hypothesis K$^*$, and Waring's problem over number fields}},
+preprint, version 1, December 2026.
+\bibitem{Mahler}
+K. Mahler, \href{https://carmamaths.org/resources/mahler/docs/040.pdf}{\emph{Note on Hypothesis K of Hardy and Littlewood}}, J. London Math. Soc. 11 (1936), 136--138.
+\bibitem{Maynard}
+J. Maynard, \href{https://doi.org/10.1112/jlms.70554}{\emph{Sums of three positive cubes}}, J. London Math. Soc. (2026), Section 1.
+\bibitem{OAI}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{\emph{Vojta's conjecture and strong Bombieri--Lang}}, preprint, December 2026, Theorem C.
+\bibitem{Two}
+JustARandomGuy (contributor), \href{https://hexagonmath.org/2612.01710v1}{\emph{Sums of two powerful numbers and canonical heights of rational maps}}, preprint, version 1, December 2026.
+\end{thebibliography}
+\end{document}

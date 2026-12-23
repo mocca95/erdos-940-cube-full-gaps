@@ -1,0 +1,83 @@
+B 10 support 961 singletons 923 off_diagonal 80 shared 0 remaining 80
+d 2 min<=B/d 76 max<=B/d 42
+d 4 min<=B/d 56 max<=B/d 10
+d 8 min<=B/d 24 max<=B/d 0
+d 16 min<=B/d 0 max<=B/d 0
+d 32 min<=B/d 0 max<=B/d 0
+projections 2 k 2 remaining 6
+projections 2 k 3 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
+B 20 support 7209 singletons 6482 off_diagonal 1722 shared 640 remaining 1082
+d 2 min<=B/d 1072 max<=B/d 674
+d 4 min<=B/d 878 max<=B/d 156
+d 8 min<=B/d 542 max<=B/d 32
+d 16 min<=B/d 198 max<=B/d 0
+d 32 min<=B/d 0 max<=B/d 0
+projections 2 k 2 remaining 80
+projections 2 k 3 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
+B 40 support 56546 singletons 49802 off_diagonal 16452 shared 4640 remaining 11812
+d 2 min<=B/d 11738 max<=B/d 7502
+d 4 min<=B/d 10354 max<=B/d 2506
+d 8 min<=B/d 6674 max<=B/d 470
+d 16 min<=B/d 3526 max<=B/d 74
+d 32 min<=B/d 1186 max<=B/d 0
+projections 2 k 2 remaining 1782
+projections 2 k 3 remaining 72
+projections 2 k 4 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
+B 80 support 445749 singletons 386778 off_diagonal 148580 shared 31200 remaining 117380
+d 2 min<=B/d 116502 max<=B/d 74774
+d 4 min<=B/d 103906 max<=B/d 26614
+d 8 min<=B/d 74152 max<=B/d 6632
+d 16 min<=B/d 40760 max<=B/d 1142
+d 32 min<=B/d 19136 max<=B/d 170
+projections 2 k 2 remaining 24708
+projections 2 k 3 remaining 2720
+projections 2 k 4 remaining 332
+projections 2 k 5 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
+B 120 support 1501080 singletons 1299724 off_diagonal 510542 shared 86400 remaining 424142
+d 2 min<=B/d 421388 max<=B/d 275790
+d 4 min<=B/d 377522 max<=B/d 100034
+d 8 min<=B/d 271484 max<=B/d 24764
+d 16 min<=B/d 154756 max<=B/d 4564
+d 32 min<=B/d 65798 max<=B/d 502
+projections 2 k 2 remaining 97950
+projections 2 k 3 remaining 12660
+projections 2 k 4 remaining 1232
+projections 2 k 5 remaining 60
+projections 2 k 6 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
+B 160 support 3550028 singletons 3067018 off_diagonal 1232188 shared 181760 remaining 1050428
+d 2 min<=B/d 1043102 max<=B/d 681902
+d 4 min<=B/d 933748 max<=B/d 246174
+d 8 min<=B/d 687254 max<=B/d 68716
+d 16 min<=B/d 416972 max<=B/d 15290
+d 32 min<=B/d 206142 max<=B/d 2452
+projections 2 k 2 remaining 256848
+projections 2 k 3 remaining 36586
+projections 2 k 4 remaining 3984
+projections 2 k 5 remaining 380
+projections 2 k 6 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
+B 220 support 9219428 singletons 7957377 off_diagonal 3228884 shared 403040 remaining 2825844
+d 2 min<=B/d 2806518 max<=B/d 1838908
+d 4 min<=B/d 2515428 max<=B/d 674330
+d 8 min<=B/d 1821680 max<=B/d 173928
+d 16 min<=B/d 1079568 max<=B/d 35870
+d 32 min<=B/d 582536 max<=B/d 7720
+projections 2 k 2 remaining 721380
+projections 2 k 3 remaining 109710
+projections 2 k 4 remaining 11548
+projections 2 k 5 remaining 1112
+projections 2 k 6 remaining 42
+projections 2 k 7 remaining 0
+projections 8 k 2 remaining 0
+projections 20 k 2 remaining 0
