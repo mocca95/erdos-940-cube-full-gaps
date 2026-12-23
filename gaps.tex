@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174C5C}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Tony Montero Canete},pdftitle={Long gaps and prime clusters in the complement of three cube-full summands}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Three cube-full summands}
+\fancyhead[R]{\small Tony Montero Canete}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\rc}{\operatorname{rad}}
+\newcommand{\li}{\operatorname{Li}}
+\newcommand{\ch}{\overline\chi}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Nm}{N}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{\color{ink}\bfseries Long gaps and prime clusters in the complement\\[3pt] of three cube-full summands}
+\author{Tony Montero Canete}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S$ consist of sums of at most three positive integers in which every prime divisor occurs with exponent at least three. For every fixed $0<\eps<2/3$ and every sufficiently large $X$, we find $X^{1-o(1)}$ intervals in $[X,2X]$ of length $\lfloor(\log\log X)^{2/3-\eps}\rfloor$ disjoint from $S$. For any fixed $m$, we can require at least $m$ primes within a bounded distance of the centre of each interval. The main step biases the distribution of auxiliary primes by a squared sum of Hecke characters. It gives simultaneous local savings over a growing family of diagonal cubics and controls the remaining coefficients in aggregate.
+\end{abstract}
+
+\section{Statement and scope}
+
+Write $\N=\{1,2,\ldots\}$, $\mathcal F_r=\{n\in\N:p\mid n\Rightarrow p^r\mid n\text{ for every prime }p\}$ and $S_r=\bigcup_{j=1}^r j\mathcal F_r$ with additive sumsets. Erd\H os and Ivi\'c's problem \cite{Bloom} asks whether $\N\setminus S_r$ is infinite and whether $S_r$ has natural density zero for every $r\ge3$. We give a partial result for $S=S_3$. Beyer de Ryke \cite{BdR} proved a relative density deficit in a reduced class, implying positive lower density of the complement. The formalization \cite{Plasma} treats the complement for $r=3,4$. Ghidelli \cite{Ghi} proved much longer gaps for a single fixed diagonal cubic, including the sum of three cubes. Passing to the infinite union requires additional estimates.
+
+\begin{thm}\label{main}
+Fix $0<\eps<2/3$ and $m\in\N$. Put $K=\lfloor(\log\log X)^{2/3-\eps}\rfloor$. For all sufficiently large $X$ there are at least
+\[
+ X\exp\big(-C(\log X)^{1/4}\big)
+\]
+integers $n$ such that $[n-K,n+K]\subset[X,2X]$ is disjoint from $S$ and $[n,n+C_m]$ contains at least $m$ primes. Here $C$ is an absolute constant and $C_m$ depends only on $m$.
+\end{thm}
+The intervals contain $m$ consecutive primes of the full prime sequence, by taking the first $m$ primes in the indicated subinterval. Shortening symmetrically for $K>2C_m+1$ gives the assertion of the abstract. A greedy disjoint selection costs at most $4K+1$ per interval. We also obtain a fixed-length version.
+\begin{cor}\label{fixed}
+For each fixed integer $H\ge 0$, the primes $p$ with $[p-H,p+H]\cap S=\varnothing$ have positive lower relative density among the primes. Also, for each fixed $\ell\ge1$, the set of starts $b\in\N$ with $[b,b+\ell-1]\cap S=\varnothing$ has positive lower natural density.
+\end{cor}
+The last assertion will use an unsieved count. Neither conclusion determines the natural density of $S$. The argument gives no infinitude result for $r\ge5$.
+
+\section{Local factors and coefficient weights}
+
+Each element of $\mathcal F_3$ is uniquely $dx^3$ with $x\in\N$ and $d\in\mathcal D$, where $v_p(d)\in\{0,4,5\}$ for all primes $p$. This follows by reducing exponents modulo three. For $\dd\in\mathcal D^3$ write
+\[
+ D=d_1d_2d_3,\quad F_{\dd}(\xx)=\sum_{i=1}^3d_ix_i^3,\quad
+ w_A(\dd)=A^{\omega(D)}D^{-1/3},
+\]
+where $\omega$ counts distinct prime factors. For fixed $A\ge1$ we have
+\begin{equation}\label{tails}
+ \sum_{\dd} w_A(\dd)\rc(D)^s<\infty\quad(0\le s<1/3),\qquad
+ \sum_{\dd} w_A(\dd) D^{1/16}<\infty .
+\end{equation}
+The nonconstant parts of the Euler factors are $O_A(p^{-4/3+s})$ and $O_A(p^{-13/12})$, respectively. In particular $|\mathcal F_3\cap[1,X]|\ll X^{1/3}$, so one or two terms account for $O(X^{2/3})$ positive values.
+
+Define the multiplicative local factor
+\[
+ \rho_q(b)=q^{-2}\#\{\xx\bmod q:F_{\dd}(\xx)\equiv b\bmod q\},
+\]
+suppressing $\dd$. Its average over $b$ is one. For $p\equiv1\bmod3$ take a cubic character $\chi$ of order three modulo $p$, extended by zero, and set
+\[
+ J=\sum_{t\bmod p}\chi(t)\chi(1-t),\qquad
+ U_p(d)=-p^{-1/2}J\,\ch(d),\qquad T_p(d)=2\Re U_p(d).
+\]
+Changing $\chi$ to $\ch$ conjugates $U_p$. For $p\nmid D$ we have
+\begin{align}
+ \rho_p(0)&=1-(1-1/p)T_p(D)/\sqrt p,\label{zero}\\
+ |\rho_p(b)-1|&\le 8/p\qquad(p\nmid b),\label{unit}\\
+ \rho_p(b)&=1-3/p-2\Re J/p^2\le 1-2/p
+ \label{noncube}
+\end{align}
+in the last line when all $d_i$ are cubes and $b$ is a nonzero noncube modulo $p$. Indeed, for $t\ne0$ the cubic exponential sum with argument $t$ is $\ch(t)G(\chi)+\chi(t)G(\ch)$ with $G$ the usual additive Gauss sum. In the product at $td_i$, the pure terms add to $2p\Re(J\ch(D))$ by $G(\chi)^3=pJ$ and $\chi(-1)=1$. Additive inversion divides by $p^3$ after normalization. The six mixed terms vanish on summing for target zero, and each contributes at most $1/p$ for a unit target. For cube coefficients their combined contribution is $3(\chi(b)+\ch(b))/p$. This proves \eqref{zero}--\eqref{noncube} since $|J|=\sqrt p$. For $p\equiv2\bmod3$ and $p\nmid D$ the cube map is bijective, so $\rho_p(b)=1$.
+
+At $p>3$ use only targets $b$ with $p^2\nmid b$ when imposing a condition modulo $p^2$. A solution must have a unit variable with unit coefficient, since a nonunit coefficient is divisible by $p^4$. Thus smooth lifting and the bound of three roots for a cubic give
+\begin{equation}\label{lift}
+ \rho_{p^2}(b)\le \rho_p(b),\qquad \rho_{p^2}(b)\le 3.
+\end{equation}
+The second estimate holds even if $p\mid D$, including the case of no unit coefficients, when the left side vanishes. The bound $3$ also holds modulo $p$ for unit targets.
+
+\section{Simultaneous savings on a growing interval}
+
+\begin{lem}\label{selector}
+Fix $A\ge1$, a finite set $\HH\subset\mathbb Z$ (possibly empty), and $\eta>0$. Put $Y=(\log X)^{1/4}$, and let $K$ be as in Theorem~\ref{main}. One may forbid one prime $B=B(X)$ tending to infinity whenever present. For sufficiently large $X$ there exist $M\le\exp(C_0 Y)$ and $1\le a\le M$ such that $B\nmid M$ when present, $(a+h,M)=1$ for $h\in\HH$, and
+\begin{equation}\label{goal}
+ \sum_{|h|\le K}\ \sum_{\dd\in\mathcal D^3} w_A(\dd)\rho_M(a+h)<\eta .
+\end{equation}
+Here $C_0$ is absolute.
+\end{lem}
+
+\subsection{The fixed shifts}
+First choose a fixed squarefree $W$ and $a_0\bmod W$ with $a_0+h$ a unit for each $h\in\HH$ and the sum over $\HH$ in \eqref{goal}, with $W,a_0$ in place of $M,a$, below $\eta/4$. For $\HH=\varnothing$ take $W=1$. Otherwise use the splitting argument of \cite{BdR}. Choose a large fixed $L_0$ with
+$|\HH| e^{-2L_0}\sum_{\dd}w_A(\dd)<\eta/8$.
+Take a finite set of coefficient triples so the omitted $w_{3A}$-mass is below
+$\eta e^{-8(L_0+1)}/(8|\HH|)$, possible by \eqref{tails}.
+Use sufficiently large primes $q$ splitting completely in the field generated by a primitive cube root of unity and the cube roots of all retained coefficients. Avoid their prime divisors. By Chebotarev, their reciprocal sum diverges, so take a finite product $W$ with $\sum_{q\mid W}1/q\in[L_0,L_0+1]$.
+
+At each such $q$, prescribe $\chi(a_0+h)=e^{2\pi i/3}$ for every $h\in\HH$ using one cubic character. There are $q/3^{|\HH|}+O_{\HH}(\sqrt q)$ choices by expanding the indicators away from their zeros and applying the Weil character-sum bound \cite{LN}. Each nonconstant product has distinct linear factors with nonzero exponents one or two, so is not a cube. The Chinese remainder theorem (CRT) combines the choices. Equation \eqref{noncube} gives the required saving for the retained terms. For all other terms \eqref{unit} and the unit-target bound at coefficient primes give $\rho_W(a_0+h)\le 3^{\omega(D)}e^{8(L_0+1)}$. This proves the assertion. For shifts outside $\HH$ we use only $\rho_W(a_0+h)\le W$.
+
+\subsection{Prime averages with a varying coefficient}
+Write $u=\log Y$. Let $\PP$ consist of $Y<p\le 2Y$, $p\equiv1\bmod3$, omitting $B$ when present. Put $P=|\PP|\asymp Y/u$, and write $\langle\cdot\rangle$ for the uniform average over $\PP$.
+
+We record the analytic input carefully because a prime ideal theorem with constants depending on the coefficient would not suffice. Over $E=\Q(e^{2\pi i/3})$, use at a split prime ideal $\mathfrak p$ the cubic character given by its cubic residue symbol. Then $U_p(d)$ is the value of the normalized Jacobi sum character times the conjugate of $(d/\mathfrak p)_3$. The Jacobi sum character has angular exponent of absolute value one and fixed conductor \cite[Definition 5.1 and Proposition 5.2]{Ghi}. For $d\ge1$ the residue symbol has conductor norm $\ll d^C$ with absolute $C$. Indeed it comes from $E(\sqrt[3]{d})/E$, and in the nontrivial case the conductor-discriminant formula bounds its conductor by the relative discriminant, which divides $(27d^2)$ by the discriminant of the power basis. It is trivial precisely for rational cubes, since a noncube rational has an irreducible cubic over $\Q$ and cannot acquire a cube root in a quadratic field.
+
+For any fixed $\delta>0$ and $J_0>0$, take a product of at most three $U_p(d)$ or their conjugates, with $\log d\le u^{1-\delta}$. The average of its real part equals
+\begin{equation}\label{ortho}
+ \ind_{\text{corresponding Hecke character is trivial}}+
+ O_{\delta,J_0}(u^{-J_0}).
+\end{equation}
+Indeed, every nontrivial character here is nonreal, having nonzero angular exponent or order three. The primitive conductor norm $Q$ satisfies $\log(2Q)\ll 1+u^{1-\delta}$. Here is a justification of the needed uniform zero-free region. Let $\psi$ be the inducing primitive character. Its square is nonprincipal over $E$, has conductor dividing that of $\psi$, and has angular exponent of absolute value at most six. For $s=\sigma+it$, put $F_\psi(s)=-L'/L(s,\psi)$ and $\mathcal L(t)=\log(2Q(|t|+4)^2)$. The local logarithmic derivative formula \cite[Proposition 5.7]{IK} gives, for $3/4\le\sigma\le 2$ away from zeros,
+\[
+ F_\psi(s)=-\sum_{|\Im\varrho-t|\le1}\frac{1}{s-\varrho}
+              +O(\mathcal L(t)),
+\]
+over nontrivial zeros with multiplicity, with $O(\mathcal L(t))$ terms. The conductor bound here uses the bounded infinity type over the fixed field. The same applies to the primitive character inducing $\psi^2$, and the extra Euler factors cost $O(\log(2Q))$ for $\sigma>1$.
+
+If $\beta+i\gamma$ is a zero near one in real part, positivity of $3+4\cos v+\cos(2v)$ on prime ideal powers gives, for $1<\sigma\le 2$,
+\begin{align*}
+ 0&\le 3F_{\mathbf 1}(\sigma)+4\Re F_\psi(\sigma+i\gamma)
+       +\Re F_{\psi^2}(\sigma+2i\gamma)\\
+  &\le \frac{3}{\sigma-1}-\frac4{\sigma-\beta}+O(\mathcal L(\gamma)).
+\end{align*}
+Use $\zeta_E$ in the first term, omit the same bad factors in the other two, and discard the remaining nonpositive contributions from the real parts of the zero terms. Choosing $\sigma=1+c_4/\mathcal L(\gamma)$ with $c_4>0$ sufficiently small excludes $1-\beta\le c_4/(10\mathcal L(\gamma))$. This argument takes place over $E$, regardless of any self-duality after induction to $\Q$.
+
+Apply truncated Perron inversion to $-L'/L$ at a half-integer $z\asymp Y$ on $\Re s=1+1/\log z$ with height $V=\exp(\sqrt u)$. Its coefficients grouped by norm are bounded by $2\log n$ for $n\ge2$, by the prime-power Euler factors. The truncation error is $O(Yu^2/V+u^2)$, by summing the usual kernel bound $\min(1,(V|\log(z/n)|)^{-1})$ near $z$ and the absolutely convergent series outside $[z/2,2z]$. Shift to $1-c'/\log(2Q(V+5)^2)$ with $c'$ sufficiently small. Throughout the strip up to height $V$, the local expansion of $L'/L$ as a sum over zeros within unit height plus $O(\log(2Q(V+5)^2))$ bounds it by $O(\log^2(2Q(V+5)^2))$. There are $O(\log(2Q(V+5)^2))$ such zeros and each is separated horizontally by $\gg1/\log(2Q(V+5)^2)$. There is no pole. The vertical and horizontal integrals together are
+\[
+ \ll Y u^3\big(\exp(-c''u/\log(2Q(V+5)^2))+V^{-1}\big).
+\]
+This saves every power of $u$. Removing prime powers and inert primes costs $O(\sqrt Y u^2)$, and partial summation removes the logarithmic weight. The two prime ideals above a split rational prime give conjugate values, so averaging over them gives the real part. All arguments $d$ are smaller than $Y$, and deleting one prime has negligible cost. This proves \eqref{ortho}, the trivial case being exact.
+
+\subsection{Biasing the trace}
+
+Set $R=u^{2-\eps}$ and let $\mathcal C$ be the set of positive cube-free integers $c$ with $\rc(c)\le R$, including $1$. Write $N=|\mathcal C|$. Then
+\[
+ N\le\sum_{b\le R}2^{\omega(b)}\le R(1+\log R),
+ \qquad L=20\sqrt N\log u,\qquad Z=\exp(200L).
+\]
+Here $2^{\omega(b)}$ is at most the divisor function. Thus $\log Z\le u^{1-\eps/3}$ for large $u$, and $Z<Y$. In particular \eqref{ortho} applies up to $Z$ as well as to $c\le R^2$. Define
+\[
+ V_p=\left|1+\frac1{\sqrt N}\sum_{c\in\mathcal C}U_p(c)\right|^2.
+\]
+We have $0\le V_p\le4N$, and uniformly for $1\le D\le Z$,
+\begin{equation}\label{signal}
+ \langle V_p\rangle=2+O(u^{-10}),\qquad
+ \langle V_p T_p(D)\rangle
+ =\frac{2}{\sqrt N}\ind_{D^\flat\in\mathcal C}+O(u^{-10}),
+\end{equation}
+where $D^\flat$ is obtained by reducing exponents modulo three. In the first expansion the constant and the $N$ diagonal terms survive. In the second only $U_p(c)\overline{U_p(D)}$ and its conjugate can have type zero, and they are principal exactly when $c=D^\flat$. In particular the entire quadratic term of $V_p$ multiplied by $T_p(D)$ has nonzero type. Apply \eqref{ortho} with $J_0=20$ after grouping conjugates. The total absolute coefficient sum is $O(N)$. This quadratic weight gives a bias of order $N^{-1/2}$ while retaining bounded mean.
+
+\subsection{Independent assignments and the two tails}
+
+For each $p\in\PP$ independently, assign it to each individual $h\in[-K,K]\setminus\HH$ with probability
+\[
+ \pi_p=L\sqrt p\,V_p/P,
+\]
+with these choices mutually exclusive at that prime. Leave it unused with the remaining probability. This is feasible because $(2K+1)\max\pi_p\ll K L N u/\sqrt Y=o(1)$. For an assignment to $j$ require $a+j\equiv p\bmod p^2$. Combine these congruences with $a\equiv a_0\bmod W$ by CRT to get $M=W\prod_{p\ \mathrm{assigned}}p^2$ and $a$. The conditions on the units and the forbidden prime follow from $2K<p$ and the fixed choice of $W$. Chebyshev's bound gives the claimed size of $M$.
+
+For a fixed shift $h$, let $f_p$ denote its local factor at $p^2$ if used, and one otherwise. For $D\le Z$ every prime in $\PP$ is good. Equations \eqref{zero}, \eqref{unit} and \eqref{lift} give
+\[
+ \E f_p\le 1-\ind_{h\notin\HH}\pi_p(1-1/p)\frac{T_p(D)}{\sqrt p}
+                +8(2K+1)\pi_p/p .
+\]
+By independence and $1+t\le e^t$, the expected product is at most
+\begin{equation}\label{expected}
+ \exp\left(-\ind_{h\notin\HH}\frac{2L}{\sqrt N}
+       \ind_{D^\flat\in\mathcal C}+o(1)\right).
+\end{equation}
+Indeed, \eqref{signal} gives an error $O(Lu^{-10}+L/Y+KL/\sqrt Y)=o(1)$ uniformly. For arbitrary $D$ omit the primes dividing $D$ at a cost of $3^{\omega(D)}$ by \eqref{lift}. At the remaining primes use $|T_p(D)|\le2$. Since $\sum_p\pi_p/\sqrt p=L\langle V_p\rangle$, we obtain
+\[
+ \E\prod_{p\in\PP} f_p\le 3^{\omega(D)}e^{6L}.
+\]
+Thus $D>Z$ contributes $\ll_A (2K+1)W e^{6L} Z^{-1/16}=o(1)$ to the expected sum by \eqref{tails}. For $D\le Z$ the shifts in $\HH$ cost at most $(1+o(1))\eta/4$. For the other shifts the contribution is
+\[
+ \ll_{A,s} KW\left(u^{-40}+R^{-s}\right)=o(1)
+\]
+by \eqref{expected} and \eqref{tails}, because $D^\flat\notin\mathcal C$ implies $\rc(D)>R$ and we may choose $(2/3-\eps)/(2-\eps)<s<1/3$. All estimates allow summation by nonnegativity. Some realization satisfies \eqref{goal}, proving Lemma~\ref{selector}.
+
+\section{Counting the represented shifts}
+
+For use with prime clusters let $\HH=\{h_1,\ldots,h_k\}$ be fixed and nonnegative. For $k=0$ take the empty set and interpret all roughness conditions as vacuous. For fixed $0<\lambda<1/10$ and either $B=1$ or a prime $B$, say $n$ passes the sieve if
+\begin{equation}\label{rough}
+ p\nmid\prod_{i=1}^k(n+h_i)\quad\text{for all primes }p<X^\lambda,\ p\nmid B .
+\end{equation}
+
+\begin{lem}\label{count}
+Let $M\le \exp(C_0 Y)$ and $a$ be any class. Among $X\le n\le2X$ in that class passing \eqref{rough}, the number for which some $n+h\in S$, $|h|\le K$, is at most
+\[
+ C_{\HH,\lambda}\frac{X}{M}\left(\frac{M}{\varphi(M)\log X}\right)^k
+ \sum_{|h|\le K}\sum_{\dd}w_{2^k}(\dd)\rho_M(a+h)
+ +O_{\HH,\lambda}(X^{1-1/200}).
+\]
+The same bound holds for fixed $K$.
+\end{lem}
+\begin{proof}
+One or two terms cost $O((2K+1)X^{2/3})$. Triples with $D>X^{1/4}$ cost $O((2K+1)X^{1-1/64})$ by counting in the box $1\le x_i\le (3X/d_i)^{1/3}$ and using \eqref{tails}. For a remaining triple fix the shift $h$ and keep this box, with sides $U_i$ and volume $U=3XD^{-1/3}$. Its smallest side is at least $X^{1/4}$. Require $F_{\dd}\equiv a+h\bmod M$. At primes $p$ larger than a fixed threshold depending on $\HH$ and avoiding $MBD$, sieve out the roots of
+\[
+ \prod_{i=1}^{k} (F_{\dd}(\xx)-h+h_i)\equiv0\bmod p .
+\]
+The fraction $g(p)$ of removed residue vectors is $k/p+O_k(p^{-3/2})$ by \eqref{zero} and \eqref{unit}, since the targets $h-h_i$ are distinct modulo $p$. Take the threshold so $g(p)\le1/2$. For squarefree $b$ supported on these primes, $b\le X^{1/20}$, the count satisfying all removed conditions at $p\mid b$ is
+\[
+ \frac{U}{M}\rho_M(a+h)g(b)(1+O(Mb X^{-1/4})),\qquad
+ g(b)=\prod_{p\mid b}g(p).
+\]
+Indeed each acceptable residue vector modulo $Mb$ has this relative box-count error, by rounding each side. The estimate is exact at zero mass.
+
+Here are details of the upper sieve to specify uniformity. For $k\ge1$ put $z=X^\nu$ with $0<\nu<\min(\lambda,1/40)$ sufficiently small in terms of $k$. Use squarefree divisors $l\le D_0=X^{1/40}$ of the product of the sieve primes below $z$, discarding any with $g(p)=0$. Write $v(p)=g(p)/(1-g(p))$, extend multiplicatively on squarefree numbers and put $G=\sum_l v(l)$ over these divisors. The Selberg square with coefficients
+\[
+ \lambda_l=\frac{\mu(l)}{G}\prod_{p\mid l}(1-g(p))^{-1}
+ \sum_{\substack{t\le D_0/l\\(t,l)=1}}v(t)
+\]
+uses the same divisor support for $t$. We have $\lambda_1=1$ and $|\lambda_l|\le1$ by including all multiples $et$ with $e\mid l$ in $G$. On expansion the main multiplier is
+\[
+ \sum_{l,j}\lambda_l\lambda_j g([l,j])
+ =\sum_d\frac1{v(d)}\left(\sum_{d\mid l}\lambda_l g(l)\right)^2
+ =1/G .
+\]
+The inner sum equals $\mu(d)v(d)/G$ by M\"obius inversion. The total error relative to $U\rho_M(a+h)/M$ is $O(D_0^4 M X^{-1/4})$ by the box estimate. Without the cutoff $D_0$, the normalized $v$-weights have mean $\log l$ equal to $\sum_{p<z}g(p)\log p\ll_k\log z$ on the sieve primes. Taking $\nu$ small, at least half the mass remains by Markov's inequality. Mertens' theorem now gives
+\[
+ G^{-1}\le 2\prod_{\text{sieve }p<z}(1-g(p))
+ \ll_{\HH,\lambda}(\log X)^{-k}
+ (M/\varphi(M))^k 2^{k\omega(D)} .
+\]
+Indeed the good factors differ from $(1-1/p)^k$ by a summable relative error. Omitting $B$ costs at most $2^k$. For $k=0$ use just the box estimate at $b=1$. Summing gives the lemma.
+\end{proof}
+
+With $k=0$ choose $\eta$ sufficiently small in Lemma~\ref{selector}. Comparing Lemma~\ref{count} with the $X/M+O(K+1)$ possible centres proves the gap assertion without primes. For a fixed gap length, freeze a single successful modulus from a sufficiently large scale and restrict to the desired shifts. Applying the count with this fixed modulus in all later dyadic intervals, with the frozen radius at least $\ell$, gives positive lower density of starts of empty intervals of length $\ell$.
+
+\section{Inserting a bounded cluster of primes}
+
+We give details of the distribution estimate used for the moving progression. In this section $B=1$ means there is no forbidden prime.
+
+\begin{lem}\label{BV}
+For each large $X$ there exists $B=1$ or a prime $B=X^{o(1)}$, tending to infinity when present, with the following property. For every $M\le \exp(C_0 Y)$ coprime to $B$ and every fixed $A_0>0$,
+\begin{equation}\label{bv}
+ \sum_{\substack{q\le X^{1/5}\\(q,B)=1}}
+ \max_{(b,Mq)=1}\ \max_{X/2\le t\le 3X}
+ \left|\pi(t;Mq,b)-\frac{\li(t)}{\varphi(Mq)}\right|
+ \ll_{A_0,C_0}\frac{X}{M(\log X)^{A_0}} .
+\end{equation}
+Here $\pi$ counts primes up to $t$ in the given class.
+\end{lem}
+\begin{proof}
+Put $Q_0=\exp(c_1\sqrt{\log X})$ with $c_1>0$ sufficiently small. The classical Landau--Page theorem and the Dirichlet zero-free region \cite{Dav} allow removal of at most one primitive real character of conductor at most $Q_0$, after which each nonprincipal primitive character $\chi$ in this range satisfies
+\[
+ \max_{t\le 3X}\left|\sum_{n\le t}\Lambda(n)\chi(n)\right|
+ \ll X\exp(-c_2\sqrt{\log X}).
+\]
+Indeed the possible real zero in $\sigma>1-c/\log Q_0$ is unique over these conductors. Up to height $\exp(\sqrt{\log X})$ the remaining characters have a zero-free strip of width $c'/\sqrt{\log X}$ with $c'$ independent of $c_1\le1$. The Perron shift of Section~3 gives the estimate for $t\ge X^{1/2}$ and smaller $t$ are trivial. Choose $2c_1<c_2$. Take $B$ to be the largest prime divisor of the removed conductor, or one if absent. This prime tends to infinity along occurrences, since fixed characters have no zero at one and real primitive conductors are squarefree up to a bounded power of two.
+
+For clarity, we bound the analogous sum for $\psi(t;Mq,b)$ with main term $t/\varphi(Mq)$ uniformly up to $3X$. We may enlarge to all moduli $l\le X^{1/4}$ coprime to $B$, taking the maximum over reduced classes for each $l$. Character orthogonality costs $1/\varphi(l)$ per character. Passing to primitive characters incurs $O((\log X)^2)$ per modulus after averaging, from prime powers at primes dividing $l$. The principal term is covered by the classical prime number theorem with exponential error. Each primitive character of conductor $d$ receives total weight at most
+\[
+ \sum_{\substack{l\le X^{1/4}\\ d\mid l}}1/\varphi(l)\ll \log X/\varphi(d).
+\]
+Thus $1<d\le Q_0$ costs $\ll X Q_0(\log X)\exp(-c_2\sqrt{\log X})$ and the removed conductor cannot occur. For $D'<d\le2D'$ above $Q_0$, Vaughan's mean value theorem \cite[Theorem 1.1]{Fer} gives, including the weight, at most
+\[
+ \ll (X/D'+X^{5/6}+X^{1/2}D')(\log X)^5 .
+\]
+Summing dyadically yields $O(X\exp(-c_3\sqrt{\log X}))$ with some $c_3>0$. Prime powers cost $O(X^{3/4}(\log X)^2)$ after summing and partial summation gives the result, since $\log M\ll(\log X)^{1/4}$.
+\end{proof}
+
+\begin{lem}\label{cluster}
+For every $m\ge1$ there are a fixed admissible set $\HH=\{0=h_1<\cdots<h_k\}$ and constants $\lambda,c_m>0$ such that, with $B$ as in Lemma~\ref{BV}, for all $M$ as there and $1\le a\le M$ with $(a+h_i,M)=1$ for each $i$, at least
+\begin{equation}\label{lower}
+ c_m \frac{X}{M}\left(\frac{M}{\varphi(M)\log X}\right)^k
+\end{equation}
+integers $X+K\le n\le2X-K$ in this class pass \eqref{rough} and have at least $m$ primes among the $n+h_i$.
+\end{lem}
+\begin{proof}
+We retain the singular series in the proof of Maynard's theorem \cite[Proposition 6.1 and (6.2)--(6.11)]{May}. Fix $\theta=1/10$ and $\alpha=1$ in that proposition. Choose a sufficiently large fixed $k$ in terms of $m$ and, for example, $h_i=(i-1)\prod_{p\le k}p$. These shifts omit some residue at each prime. Put $x=\lfloor X/M\rfloor$ and take $L_i(v)=Mv+a+h_i$ for $x\le v<2x$. They are admissible, including at the primes dividing $M$ where they never vanish. Both the coefficients and $B$ are $x^{o(1)}$ in size.
+
+Maynard's Hypothesis 1 holds with all integers and all primes. Parts (1) and (3) follow by counting residues. For part (2), a reduced output class for $v\bmod q$ corresponds to a reduced class modulo $Mq$ even when $q$ and $M$ overlap, since $a+h_i$ is a unit modulo $M$. The comparison denominator is $\varphi(Mq)/\varphi(M)$. Applying \eqref{bv} at the two endpoints, also at $q=1$, and using $\sum_{q\le x^\theta}\varphi(M)/\varphi(Mq)\ll\log x$ gives part (2) with any fixed log saving. The number of primes in each $L_i$ is $(1+o(1))Mx/(\varphi(M)\log X)$, uniformly.
+
+Take $R_1=x^{\theta/4}$ for Maynard's sieve parameter. Relative to the total weight, the expected number of prime forms is at least
+\[
+ (1+o(1))\frac{\varphi(B)}{B}\frac{\log R_1}{\log X}
+       \frac{kJ_k}{I_k}-o(1)\gg\log k .
+\]
+Here $I_k,J_k$ are Maynard's integrals with $J_k/I_k\gg(\log k)/k$. Choose $k$ so the expectation exceeds $2m+1$. By part (4) of the proposition, the expected number of pairs $(i,p)$ with $p\mid L_i(v)$, $p\nmid B$ and $p<x^\rho$ is $O(\rho^2 k^5(\log k)^2)$ for a sufficiently small fixed $\rho>0$. Take $\rho<\theta/10$ so that $k$ times this bound is below one. Set the other sieve exponent $\xi=\rho$ in the proposition, so $k(\log\log x)^2/\log x\le\rho,\xi\le\theta/10$ eventually. Removing all such $v$ loses at most one in the original normalized prime sum. Hence at least a fixed positive fraction of the weight has $m$ or more primes and no such pairs. These $v$ pass \eqref{rough} for $\lambda=\rho/2$, and each has weight $\ll_{k,\rho}(\log x)^{2k}$ by the pointwise bound in the proposition, since each $L_i(v)$ has $O(1/\rho)$ distinct prime divisors outside $B$.
+
+The total weight is $\gg_k x(\log x)^k\mathfrak S_B$, with
+\[
+ \mathfrak S_B=\prod_{p\nmid B}
+ (1-\nu_L(p)/p)(1-1/p)^{-k}\gg_k(M/\varphi(M))^k ,
+\]
+where $\nu_L(p)$ counts the roots of $\prod_i L_i$ modulo $p$. At $p\mid M$ it is zero, elsewhere it equals the count for the fixed shifts. The latter product converges to a positive constant by admissibility and the $1+O_k(p^{-2})$ factors for large $p$. Omitting $B$ costs at most a fixed factor. Division by the pointwise bound proves \eqref{lower} after removing $O(K+1)$ endpoint candidates and decreasing $c_m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Lemma~\ref{cluster} to fix $\HH,\lambda,c_m$ before specifying any local conditions. Take $C_m=h_k$. Apply Lemma~\ref{selector} with $A=2^k$, excluding $B$ from Lemma~\ref{BV} if present, with $\eta<c_m/(3C_{\HH,\lambda})$. By Lemma~\ref{count}, fewer than half the lower bound \eqref{lower} can meet a represented shift for large $X$. Since $\log M\le C_0Y$ and $k$ is fixed, the claimed count follows, for example with $C=C_0+2$.
+\end{proof}
+\begin{proof}[Prime assertion of Corollary~\ref{fixed}]
+Take $\HH=\{0\}$, $k=1$ and any fixed $0<\lambda<1/10$. Choose $\eta<1/(4C_{\HH,\lambda})$ and freeze a modulus and a reduced class from Lemma~\ref{selector} at one sufficiently large scale with $K\ge H$. For all subsequent scales, use Lemma~\ref{count} with just $|h|\le H$, $B=1$. The prime number theorem in this fixed class gives $(1+o(1))X/(\varphi(M)\log X)$ primes, all passing \eqref{rough}. At least half remain, giving the conclusion by comparison with the total number of primes.
+\end{proof}
+
+\paragraph{Limit of the argument.}
+Making the sum in \eqref{goal} small also makes the selected progression sparse. The bounds leave open both positive density and zero density for $S$. At higher degree $r$ the analogous good-prime zero-target deviations are $O_r(p^{1-r/2})$ by additive inversion and the Gauss bound. Their absolute sum converges for $r\ge5$. Thus this source of arbitrary cumulative savings disappears.
+
+\paragraph{Preparation.}
+OpenAI Codex (GPT-6) developed the argument and wrote the manuscript and accompanying checks at the direction of Tony Montero Canete. A separate Codex agent carried out an adversarial review. This is a research draft for external review. The computations are not assumptions in the proof.
+
+\begin{thebibliography}{99}
+\bibitem{Bloom} T.~F. Bloom, \href{https://www.erdosproblems.com/940}{Erd\H os Problem 940}, citing Erd\H os (1976), p.~33, and the Oberwolfach problem book.
+\bibitem{BdR} B. Beyer de Ryke, \href{https://arxiv.org/abs/2609.35772}{A density deficit for sums of three cube-full numbers}, preprint, 2026.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L. Montgomery, Springer, 2000.
+\bibitem{Fer} M. Ferrari, \href{https://arxiv.org/abs/2005.09543}{On a basic mean value theorem with explicit exponents}, 2020, Theorem 1.1 (Vaughan's estimate).
+\bibitem{Ghi} L. Ghidelli, \href{https://doi.org/10.1112/jlms.12312}{Arbitrarily long gaps between the values of positive-definite cubic and biquadratic diagonal forms}, J. Lond. Math. Soc. (2) \textbf{102} (2020), 43--68. Numbering from \href{https://arxiv.org/abs/1910.05070}{arXiv:1910.05070}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications \textbf{53}, 2004.
+\bibitem{LN} R. Lidl and H. Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997, Theorem 5.41.
+\bibitem{May} J. Maynard, \href{https://arxiv.org/abs/1405.2593}{Dense clusters of primes in subsets}, Compos. Math. \textbf{152} (2016), 1517--1554. Numbering from the linked preprint.
+\bibitem{Plasma} Plasma AI, \href{https://github.com/plasma-ai/erdos-940}{Erd\H os Problem 940, Lean formalization}, 2026.
+\end{thebibliography}
+\end{document}

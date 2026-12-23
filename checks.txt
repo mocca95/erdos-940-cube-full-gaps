@@ -1,0 +1,13 @@
+Unit targets checked: 54756
+Nonzero targets mod p^2 checked, good / bad: 15552 1728
+Formal character profiles checked: 81
+Sample split primes in (15000,30000]: 745
+Mean V (floating point): 2.06180
+Mean V*T(d) for d = [1, 2, 3, 4, 5, 6, 8] (8 is a cube)
+1.18006 1.09475 1.01591 1.15165 -0.16216 0.02398 1.18006
+Finite data for S_3, inclusive endpoints
+range | represented | missing | missing primes | longest missing interval | primes inside
+1-1000 | 632 | 368 | 61 | 426-431 | 1
+1001-10000 | 6379 | 2621 | 267 | 1908-1914 | 1
+10001-100000 | 71470 | 18530 | 1081 | 10946-10951 | 1
+100001-1000000 | 768894 | 131106 | 4412 | 641234-641239 | 1
